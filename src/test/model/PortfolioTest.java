@@ -1,9 +1,7 @@
 package model;
-import java.time.LocalDate;
-import java.util.*;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.Before;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,9 +36,9 @@ public class PortfolioTest {
     public void testRemoveStock(){
         portfolio.addStock(apple);
         portfolio.addStock(tesla);
-        portfolio.removeStock(apple);
+        portfolio.removeStock("AAPL");
         assertFalse(portfolio.getPortfolioList().contains(apple));
-        portfolio.removeStock(tesla);
+        portfolio.removeStock("TSLA");
         assertFalse(portfolio.getPortfolioList().contains(tesla));
     }
 }
