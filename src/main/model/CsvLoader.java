@@ -14,18 +14,20 @@ public final class CsvLoader {
     private CsvLoader() {
         //contrustor not needed as this is just a utility
     }          
+    
     /**
-     * EFFECTS: loads the CSV at file into a new Stock whose
-     *          ticker is ticker.
-     */
+    * EFFECTS: loads the CSV at file into a new Stock whose
+    *          ticker is ticker.
+    */
     public static Stock load(Path file, String ticker) throws IOException {
         Stock stock = new Stock(ticker);
         List<String> lines = Files.readAllLines(file);
 
         for (String line : lines) {
             
-            if (line.isBlank()) continue;
-
+            if (line.isBlank() || line.toLowerCase().startsWith("date")) {
+                continue;
+            }
             String[] p = line.split(",");
             LocalDate d  = LocalDate.parse(p[0]);
             double open  = Double.parseDouble(p[1]);
@@ -39,8 +41,6 @@ public final class CsvLoader {
     }
 
     /**
-     * CONVENIENCE: assumes the file lives in <code>data/&lt;ticker&gt;.csv</code>
-     *               (lower-case file name).
      * EFFECTS: Returns a stock with all data parsed from given CSV file
      *          (lower-case file name)
      */
