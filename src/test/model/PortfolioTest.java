@@ -41,4 +41,25 @@ public class PortfolioTest {
         portfolio.removeStock("TSLA");
         assertFalse(portfolio.getPortfolioList().contains(tesla));
     }
+
+    @Test
+    public void testContains(){
+        portfolio.addStock(apple);
+        portfolio.addStock(tesla);
+
+        assertTrue(portfolio.contains("AAPL"));
+        portfolio.removeStock("AAPL");
+        assertFalse(portfolio.contains("AAPL"));
+
+        portfolio.removeStock("TSLA");
+        assertFalse(portfolio.contains("TSLA"));
+    }
+
+    @Test 
+    public void testGet(){
+        portfolio.addStock(apple);
+        portfolio.addStock(tesla);
+
+        assertEquals(apple,portfolio.get("AAPL"));
+    }
 }
