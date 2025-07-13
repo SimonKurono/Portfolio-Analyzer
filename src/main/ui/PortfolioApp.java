@@ -31,14 +31,20 @@ public final class PortfolioApp {
     private final Portfolio portfolio = new Portfolio();                  
     private final Scanner scan = new Scanner(System.in);
 
+    /**
+     * EFFECTS: Runs program by calling preloadSamples and runProgram
+     */
     public PortfolioApp() {
         preloadSamples();
         runProgram();
     }
 
-    /**
-     * Loads the five sample tickers from the data folder into the
-     * map.
+    /**  
+     * MODIFIES: this and menuMap
+     * EFFECTS : reads the five sample CSV files from data and populates
+     *           available with Stock objects, and
+     *           builds a 1-based numeric menu in menuMap.  Any file that
+     *           fails to load is skipped with a warning; the program continues.
      */
     private void preloadSamples() {
         int index = 1;
@@ -54,6 +60,11 @@ public final class PortfolioApp {
         }
     }
 
+    /** 
+     * MODIFIES: this
+     * EFFECTS : displays the main menu, accepts user commands, and dispatches
+     *           until the user selects quits (q).  Runs indefinitely otherwise.
+     */
     @SuppressWarnings("methodlength")
     private void runProgram() {
         while (true) {
@@ -82,6 +93,9 @@ public final class PortfolioApp {
         }
     }
 
+    /**   
+     * EFFECTS : prints the top-level command menu to the console.
+     */
     private void displayMenu() {
         System.out.println();
         System.out.println("=== Stock Portfolio Analyzer ===");
@@ -91,6 +105,11 @@ public final class PortfolioApp {
         System.out.print("Select: ");
     }
 
+    /**
+     * REQUIRES: menuMap has been initialised by preloadSamples()   
+     * EFFECTS : prints the list of sample tickers with numeric selectors and a
+     *           0 for cancel
+     */
     private void showAvailableMenu() {
         for (Map.Entry<Integer, String> entry : menuMap.entrySet()) {
             System.out.println(entry.getKey() + " -> " + entry.getValue());
@@ -99,6 +118,14 @@ public final class PortfolioApp {
         System.out.print("# ");
     }
 
+    /**
+     * REQUIRES: user enters an integer from the available menu  
+     * MODIFIES: this, portfolio  
+     * EFFECTS : adds the chosen sample stock to the user portfolio unless the
+     *           user cancels, enters an invalid number, or the ticker is
+     *           already present. On success prints confirmation; otherwise
+     *           prints an explanatory message.
+     */
     private void addStock() {
         showAvailableMenu();
         int choice = safeInt();
@@ -122,6 +149,12 @@ public final class PortfolioApp {
         }
     }
 
+    /** 
+     * EFFECTS : if the portfolio is empty, prints a notice.  Otherwise asks the
+     *           user to select a stock by number, then prints the average,
+     *           maximum, and minimum closing prices for that stock’s full
+     *           history.  0 cancels this action
+     */
     private void analyzeStock() {
         List<Stock> stockList = portfolio.getPortfolioList();
         if (stockList.isEmpty()) {
@@ -141,9 +174,12 @@ public final class PortfolioApp {
         
     }
 
-    /*
-    * helper for analyzeStock
-    */
+    /**
+     * REQUIRES: history is non-null   
+     * EFFECTS : prints the ticker and basic statistics (average, max, min close)
+     *           for the supplied Stock.  If history is empty,
+     *           prints a message and returns without error.
+     */
     private void printStats(Stock stock) {
         List<PriceBar> history = stock.getPriceHistory();
         if (history.isEmpty()) {
@@ -160,15 +196,20 @@ public final class PortfolioApp {
         );
     }
 
-    /*
-    * helper for analyzeStock
-    */
+    /**
+     * REQUIRES: stockList is non-null   
+     * EFFECTS : prints each ticker in stockList numbered from 1.
+     */
     private void printTickers(List<Stock> stockList) {
         for (int i = 0; i < stockList.size(); i++) {
             System.out.println((i + 1) + " -> " + stockList.get(i).getTicker());
         }
     }
 
+    /**  
+     * EFFECTS : lists every ticker currently in the user’s portfolio, or prints
+     *           “(portfolio empty)” if none are present.
+     */
     private void viewPortfolio() {
         List<Stock> list = portfolio.getPortfolioList();
         if (list.isEmpty()) {
@@ -185,6 +226,12 @@ public final class PortfolioApp {
         System.out.println();
     }
 
+    /**
+     * REQUIRES: user types an uppercase ticker or 0 to cancel  
+     * MODIFIES: this, portfolio
+     * EFFECTS : removes the matching stock from the portfolio if present.
+     *           Cancels if 0 inputted. Prints confirmation or “not found”.
+     */
     private void removeStock() {
         System.out.print("Please type the exact Ticker to remove (0 to cancel): ");
         String ticker = scan.next().toUpperCase();
@@ -199,11 +246,20 @@ public final class PortfolioApp {
         }
     }
 
+    /**
+     * MODIFIES: scan 
+     * EFFECTS : prints a message to end the program and closes scanner
+     */
     private void quit() {
         System.out.println("Thank you for using the Stock Portfolio Analyzer!");
         scan.close();
     }
 
+    /**
+     * MODIFIES: scan
+     * EFFECTS : returns the next integer from the scanner,
+     *           until a valid integer is entered.
+     */
     private int safeInt() {
         while (!scan.hasNextInt()) {
             scan.next();
