@@ -23,6 +23,7 @@ public class Portfolio {
 
     /*
      * REQUIRES: ticker is a valid ticker that is in the portfolio
+     *           (all uppercase)
      * MODIFIES: this
      * EFFECTS : Removes stock from the portfolio
      */
@@ -41,7 +42,13 @@ public class Portfolio {
     public List<Stock> getPortfolioList() {
         return portfolioList;
     }
-    
+
+    /*
+     * REQUIRES: ticker is a valid ticker that is in the portfolio
+     *           (all uppercase)
+     * EFFECTS : Checks if the current portfolio includes a stock
+     *           with given ticker 
+     */
     public boolean contains(String ticker) {
         for (Stock stock : portfolioList) {
             if (stock.getTicker().equals(ticker)) {
@@ -51,6 +58,11 @@ public class Portfolio {
         return false;
     }
 
+    /*
+     * REQUIRES: ticker is a valid ticker that is in the portfolio
+     *           (all uppercase)
+     * EFFECTS: Returns the Stock with the given ticker
+     */
     public Stock get(String ticker) {
         for (Stock stock : portfolioList) {
             if (ticker.equalsIgnoreCase(stock.getTicker())) {
