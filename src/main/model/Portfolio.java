@@ -29,6 +29,7 @@ public class Portfolio {
         for(Stock stock : portfolioList){
             if(stock.getTicker().equals(ticker)){
                 portfolioList.remove(stock);
+                break;
             }
         }
     }
@@ -38,5 +39,23 @@ public class Portfolio {
      */
     public List<Stock> getPortfolioList(){
         return portfolioList;
+    }
+
+    public boolean contains(String ticker){
+        for(Stock stock : portfolioList){
+            if(stock.getTicker().equals(ticker)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Stock get(String ticker){
+        for (Stock stock : portfolioList){
+            if(ticker.equalsIgnoreCase(stock.getTicker())){
+                return stock;
+            }
+        }
+        return null;
     }
 }
