@@ -30,6 +30,9 @@ public class Portfolio {
         portfolioList.remove(indexOfStock);
     }
 
+    /*
+     * Return a list of stocks in the current portfolio
+     */
     public List<Stock> getPortfolioList(){
         return portfolioList;
     }

@@ -63,6 +63,9 @@ public class Stock {
         return priceHistoryInWindow;
     }
 
+    /*
+     * EFFECTS: Returns the ticker of the stock
+     */
     public String getTicker(){
         return ticker;
     }

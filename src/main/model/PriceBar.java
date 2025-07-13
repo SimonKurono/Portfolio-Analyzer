@@ -1,5 +1,4 @@
 package model;
-import java.util.*;
 import java.time.LocalDate;
 
 /*
@@ -7,11 +6,11 @@ import java.time.LocalDate;
  */
 public class PriceBar {
 
-    public final LocalDate date;
-    public final double open;
-    public final double high;
-    public final double low;
-    public final double close;
+    private LocalDate date;
+    private double open;
+    private double high;
+    private double low;
+    private double close;
     
     /*
     * REQUIRES: high >= low
@@ -24,5 +23,40 @@ public class PriceBar {
         this.high = high;
         this.low = low;
         this.close = close;
+    }
+
+    /*
+     * EFFECTS: Returns the date of the price bar
+     */
+    public LocalDate getDate(){
+        return date;
+    }
+
+    /*
+     * EFFECTS: Returns the open price of the price bar
+     */
+    public double getOpen(){
+        return open;
+    }
+
+    /*
+    * EFFECTS: Returns the max price of the price bar
+    */
+    public double getHigh(){
+        return high;
+    }
+
+    /*
+    * EFFECTS: Returns the min price of the price bar
+    */
+    public double getLow(){
+        return low;
+    }
+
+    /*
+    * EFFECTS: Returns the close price of the price bar
+    */
+    public double getClose(){
+        return close;
     }
 }
