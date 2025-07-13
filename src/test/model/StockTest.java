@@ -42,7 +42,7 @@ public class StockTest {
         stock.addPriceBar(priceBar2);
         stock.addPriceBar(priceBar3);
 
-        assertEquals(16, stock.getMaxClose());
+        assertEquals(16, stock.getMaxClose(stock.getPriceHistory()));
     }
 
     @Test
@@ -51,7 +51,7 @@ public class StockTest {
         stock.addPriceBar(priceBar2);
         stock.addPriceBar(priceBar3);
 
-        assertEquals(12, stock.getMinClose());
+        assertEquals(12, stock.getMinClose(stock.getPriceHistory()));
     }
 
     @Test
@@ -60,7 +60,7 @@ public class StockTest {
         stock.addPriceBar(priceBar2);
         stock.addPriceBar(priceBar3);
 
-        assertEquals(14, stock.getAvgClose());
+        assertEquals(14, stock.getAvgClose(stock.getPriceHistory()));
     }
 
     @Test
