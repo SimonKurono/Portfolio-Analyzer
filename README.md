@@ -8,7 +8,7 @@ This project is a desktop application designed for CPSC 210. It allows a user to
 
 ### **What will the application do?**
 The application lets a user build a portfolio of stocks by loading historical price data from local CSV files.  
-For each holding the user can compute statistics such as average close, all-time high/low, volatility, and—later in the term—visualise moving averages or naïve forecasts.
+For each holding the user can compute statistics such as average close, all-time high/low, volatility, and later in the term, visualise moving averages or naïve forecasts.
 
 ### **Who will use it?**
 Student investors, hobbyist quants, or anyone who wants a sandbox for quantitative ideas without relying on live market feeds.
