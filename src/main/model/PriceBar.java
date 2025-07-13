@@ -1,4 +1,5 @@
 package model;
+
 import java.time.LocalDate;
 
 /*
@@ -17,7 +18,7 @@ public class PriceBar {
     * EFFECTS : Constructs a immutable price bar with open, close, high, low 
     * metrics for a given date
     */
-    public PriceBar(LocalDate date, double open, double high, double low, double close){
+    public PriceBar(LocalDate date, double open, double high, double low, double close) {
         this.date = date;
         this.open = open;
         this.high = high;
@@ -28,35 +29,35 @@ public class PriceBar {
     /*
      * EFFECTS: Returns the date of the price bar
      */
-    public LocalDate getDate(){
+    public LocalDate getDate() {
         return date;
     }
 
     /*
      * EFFECTS: Returns the open price of the price bar
      */
-    public double getOpen(){
+    public double getOpen() {
         return open;
     }
 
     /*
     * EFFECTS: Returns the max price of the price bar
     */
-    public double getHigh(){
+    public double getHigh() {
         return high;
     }
 
     /*
     * EFFECTS: Returns the min price of the price bar
     */
-    public double getLow(){
+    public double getLow() {
         return low;
     }
 
     /*
     * EFFECTS: Returns the close price of the price bar
     */
-    public double getClose(){
+    public double getClose() {
         return close;
     }
 }
