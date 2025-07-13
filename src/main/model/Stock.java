@@ -1,4 +1,5 @@
 package model;
+
 import java.util.*;
 import java.time.LocalDate;
 
@@ -24,7 +25,7 @@ public class Stock {
      * MODIFIES: this
      * EFFECTS : appends a new PriceBar to the history
      */
-    public void addPriceBar(PriceBar pb){
+    public void addPriceBar(PriceBar pb) {
         priceHistory.add(pb);
     }
 
@@ -32,13 +33,13 @@ public class Stock {
      * EFFECTS: calculates and returns the average closing
      * of a given windor
      */
-    public double getAvgClose(List<PriceBar> priceWindow){
+    public double getAvgClose(List<PriceBar> priceWindow) {
         double total = 0;
-        for(PriceBar pb : priceWindow){
-            total+=pb.getClose();
+        for (PriceBar pb : priceWindow) {
+            total += pb.getClose();
         }
 
-        return total/priceWindow.size();
+        return total / priceWindow.size();
     }
 
     /**
@@ -46,17 +47,17 @@ public class Stock {
      * EFFECTS : Returns sub-list of Price Bars from <= date <= to,
      * in preserved order
      */
-    public List<PriceBar> window(LocalDate from, LocalDate to){
+    public List<PriceBar> window(LocalDate from, LocalDate to) {
         List<PriceBar> priceHistoryInWindow = new ArrayList<>();
         boolean start = false;
-        for(PriceBar pb : priceHistory){
-            if(pb.getDate().equals(from)){
+        for (PriceBar pb : priceHistory) {
+            if (pb.getDate().equals(from)) {
                 start = true;
             }
-            if(start){
+            if (start) {
                 priceHistoryInWindow.add(pb);
             }
-            if(pb.getDate().equals(to)){
+            if (pb.getDate().equals(to)) {
                 break;
             }
         }
@@ -66,7 +67,7 @@ public class Stock {
     /*
      * EFFECTS: Returns the ticker of the stock
      */
-    public String getTicker(){
+    public String getTicker() {
         return ticker;
     }
 
@@ -74,10 +75,10 @@ public class Stock {
      * EFFECTS: calculates and returns the maximum closing price
      * of the stocks entire history
      */
-    public double getMaxClose(List<PriceBar> priceWindow){
+    public double getMaxClose(List<PriceBar> priceWindow) {
         double max = Double.MIN_VALUE;
-        for(PriceBar pb : priceWindow){
-            if(pb.getClose() > max){
+        for (PriceBar pb : priceWindow) {
+            if (pb.getClose() > max) {
                 max = pb.getClose();
             }
         }
@@ -88,10 +89,10 @@ public class Stock {
      * EFFECTS: calculates and returns the lowest closing price 
      * of the stocks entire history
      */
-    public double getMinClose(List<PriceBar> priceWindow){
+    public double getMinClose(List<PriceBar> priceWindow) {
         double min = Double.MAX_VALUE;
-        for(PriceBar pb : priceWindow){
-            if(pb.getClose() < min){
+        for (PriceBar pb : priceWindow) {
+            if (pb.getClose() < min) {
                 min = pb.getClose();
             }
         }
@@ -101,7 +102,7 @@ public class Stock {
     /**
      * EFFECTS: returns the stocks entire history as a PriceBar
      */
-    public List<PriceBar> getPriceHistory(){
+    public List<PriceBar> getPriceHistory() {
         return priceHistory; 
     }
     
