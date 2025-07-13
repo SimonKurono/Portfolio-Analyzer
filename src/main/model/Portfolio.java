@@ -21,13 +21,16 @@ public class Portfolio {
     }
 
     /*
-     * REQUIRES: stock is not null and is in the portfolio
+     * REQUIRES: ticker is a valid ticker that is in the portfolio
      * MODIFIES: this
      * EFFECTS : Removes stock from the portfolio
      */
-    public void removeStock(Stock stock){
-        int indexOfStock = portfolioList.indexOf(stock);
-        portfolioList.remove(indexOfStock);
+    public void removeStock(String ticker){
+        for(Stock stock : portfolioList){
+            if(stock.getTicker().equals(ticker)){
+                portfolioList.remove(stock);
+            }
+        }
     }
 
     /*
