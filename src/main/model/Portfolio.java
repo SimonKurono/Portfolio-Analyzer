@@ -1,4 +1,5 @@
 package model;
+
 import java.util.*;
 
 public class Portfolio {
@@ -7,7 +8,7 @@ public class Portfolio {
     /*
      * EFFECTS: Constructs a new portfolio with no stocks
      */
-    public Portfolio(){
+    public Portfolio() {
         portfolioList = new ArrayList<>();
     }
 
@@ -16,7 +17,7 @@ public class Portfolio {
      * MODIFIES: this
      * EFFECTS : Adds stock to the portfolio
      */
-    public void addStock(Stock stock){
+    public void addStock(Stock stock) {
         portfolioList.add(stock);
     }
 
@@ -25,9 +26,9 @@ public class Portfolio {
      * MODIFIES: this
      * EFFECTS : Removes stock from the portfolio
      */
-    public void removeStock(String ticker){
-        for(Stock stock : portfolioList){
-            if(stock.getTicker().equals(ticker)){
+    public void removeStock(String ticker) {
+        for (Stock stock : portfolioList) {
+            if (stock.getTicker().equals(ticker)) {
                 portfolioList.remove(stock);
                 break;
             }
@@ -37,22 +38,22 @@ public class Portfolio {
     /*
      * Return a list of stocks in the current portfolio
      */
-    public List<Stock> getPortfolioList(){
+    public List<Stock> getPortfolioList() {
         return portfolioList;
     }
-
-    public boolean contains(String ticker){
-        for(Stock stock : portfolioList){
-            if(stock.getTicker().equals(ticker)){
+    
+    public boolean contains(String ticker) {
+        for (Stock stock : portfolioList) {
+            if (stock.getTicker().equals(ticker)) {
                 return true;
             }
         }
         return false;
     }
 
-    public Stock get(String ticker){
-        for (Stock stock : portfolioList){
-            if(ticker.equalsIgnoreCase(stock.getTicker())){
+    public Stock get(String ticker) {
+        for (Stock stock : portfolioList) {
+            if (ticker.equalsIgnoreCase(stock.getTicker())) {
                 return stock;
             }
         }
