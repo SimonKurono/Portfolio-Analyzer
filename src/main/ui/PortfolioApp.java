@@ -29,7 +29,7 @@ public final class PortfolioApp {
     private final Map<String, Stock> available  = new HashMap<>();      
 
     private final Portfolio portfolio = new Portfolio();                  
-    private final Scanner   scan      = new Scanner(System.in);
+    private final Scanner scan = new Scanner(System.in);
 
     public PortfolioApp() {
         preloadSamples();
@@ -152,7 +152,7 @@ public final class PortfolioApp {
         }
 
         System.out.printf(
-                "%s – avg: %.2f  max: %.2f  min: %.2f%n%n",
+                "%s - avg: %.2f  max: %.2f  min: %.2f%n%n",
                     stock.getTicker(),
                     stock.getAvgClose(history),
                     stock.getMaxClose(history),
