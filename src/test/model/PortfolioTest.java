@@ -12,19 +12,19 @@ public class PortfolioTest {
     private Stock tesla;
 
     @BeforeEach
-    public void runBefore(){
+    public void runBefore() {
         portfolio = new Portfolio();
         apple = new Stock("AAPL");
         tesla = new Stock("TSLA");
     }
 
     @Test
-    public void testConstructor(){
+    public void testConstructor() {
         assertEquals(0,portfolio.getPortfolioList().size());
     }
 
     @Test
-    public void testAddStock(){
+    public void testAddStock() {
         assertEquals(0, portfolio.getPortfolioList().size());
         portfolio.addStock(apple);
         assertTrue(portfolio.getPortfolioList().contains(apple));
@@ -33,7 +33,7 @@ public class PortfolioTest {
     }
 
     @Test 
-    public void testRemoveStock(){
+    public void testRemoveStock() {
         portfolio.addStock(apple);
         portfolio.addStock(tesla);
         portfolio.removeStock("AAPL");
@@ -43,7 +43,7 @@ public class PortfolioTest {
     }
 
     @Test
-    public void testContains(){
+    public void testContains() {
         portfolio.addStock(apple);
         portfolio.addStock(tesla);
 
@@ -56,7 +56,7 @@ public class PortfolioTest {
     }
 
     @Test 
-    public void testGet(){
+    public void testGet() {
         portfolio.addStock(apple);
         portfolio.addStock(tesla);
 

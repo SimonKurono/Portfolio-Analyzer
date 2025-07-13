@@ -10,7 +10,7 @@ class CsvLoaderTest {
 
     @BeforeEach
     public void runBefore() throws Exception {
-         aapl = CsvLoader.load(Paths.get("data", "aapl.csv"), "AAPL");
+        aapl = CsvLoader.load(Paths.get("data", "aapl.csv"), "AAPL");
     }
 
     @Test

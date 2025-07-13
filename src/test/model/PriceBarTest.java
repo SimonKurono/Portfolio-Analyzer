@@ -1,4 +1,5 @@
 package model;
+
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -9,12 +10,12 @@ public class PriceBarTest {
     private PriceBar bar;
 
     @BeforeEach
-    public void runBefore(){
+    public void runBefore() {
         bar = new PriceBar(LocalDate.of(2024,1,2), 10, 15, 5, 10);
     }
 
     @Test
-    public void testConstructor(){
+    public void testConstructor() {
         assertEquals(2024,bar.getDate().getYear());
         assertEquals(1,bar.getDate().getMonthValue());
         assertEquals(2,bar.getDate().getDayOfMonth());
