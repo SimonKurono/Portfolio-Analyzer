@@ -33,14 +33,10 @@ As a **user**, I want to be able to:
 
 | Component | Status | Notes |
 |-----------|--------|-------|
-| **Model** | ✔ | `PriceBar`, `Stock`, `Portfolio`, and `CsvLoader` fully implemented with R/M/E clauses and Checkstyle-compliant code. All model methods include unit tests; coverage ≥ 90 %. |
-| **Console UI** | ✔ | `PortfolioApp` in `ui` package realises all four user stories. Includes main menu loop, safe input handling, and analysis output. |
-| **Data** | ✔ | Five sample CSVs (`AAPL`, `AMZN`, `META`, `MSFT`, `TSLA`) reside in `/data`. Loader skips headers automatically. |
-| **Documentation** | ✔ | All public classes and methods have Javadoc. README updated with project scope, user stories, and progress log. |
-| **Checkstyle** | ✔ | `main` source passes the course Checkstyle configuration; one long method suppressed with `@SuppressWarnings("methodlength")`. |
-| **Commit History** | ✔ | Commits follow *spec → tests → impl* cadence; granular and descriptive. |
+| **Model** | done | `PriceBar`, `Stock`, `Portfolio`, and `CsvLoader` fully implemented with R/M/E clauses and Checkstyle-compliant code. All model methods include unit tests; coverage ≥ 90 %. |
+| **Console UI** | done | `PortfolioApp` in `ui` package realises all four user stories. Includes main menu loop, safe input handling, and analysis output. |
+| **Data** | done | Five sample CSVs (`AAPL`, `AMZN`, `META`, `MSFT`, `TSLA`) reside in `/data`. Loader skips headers automatically. |
+| **Documentation** | done | All public classes and methods have Javadoc. README updated with project scope, user stories, and progress log. |
+| **Checkstyle** | done | `main` source passes the course Checkstyle configuration; one long method suppressed with `@SuppressWarnings("methodlength")`. |
+| **Commit History** | ipr | Commits follow *spec → tests → impl* cadence; granular and descriptive. |
 
-**Next milestones**
-
-* Phase 2 – JSON persistence for save/load.  
-* Phase 3 – basic JavaFX visualisation of price series.
