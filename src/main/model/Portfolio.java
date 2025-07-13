@@ -2,17 +2,21 @@ package model;
 
 import java.util.*;
 
+/** 
+* Represents a user portfolio of their stocks. 
+*/
+
 public class Portfolio {
-    private List<Stock> portfolioList;
+    private final List<Stock> portfolioList;
     
-    /*
-     * EFFECTS: Constructs a new portfolio with no stocks
+    /**
+     * EFFECTS: Constructs a     new portfolio with no stocks
      */
     public Portfolio() {
         portfolioList = new ArrayList<>();
     }
 
-    /*
+    /**
      * REQUIRES: stock is not null and is not already in portfolio
      * MODIFIES: this
      * EFFECTS : Adds stock to the portfolio
@@ -21,7 +25,7 @@ public class Portfolio {
         portfolioList.add(stock);
     }
 
-    /*
+    /**
      * REQUIRES: ticker is a valid ticker that is in the portfolio
      *           (all uppercase)
      * MODIFIES: this
@@ -36,14 +40,14 @@ public class Portfolio {
         }
     }
 
-    /*
+    /**
      * Return a list of stocks in the current portfolio
      */
     public List<Stock> getPortfolioList() {
         return portfolioList;
     }
 
-    /*
+    /**
      * REQUIRES: ticker is a valid ticker that is in the portfolio
      *           (all uppercase)
      * EFFECTS : Checks if the current portfolio includes a stock
@@ -58,7 +62,7 @@ public class Portfolio {
         return false;
     }
 
-    /*
+    /**
      * REQUIRES: ticker is a valid ticker that is in the portfolio
      *           (all uppercase)
      * EFFECTS: Returns the Stock with the given ticker

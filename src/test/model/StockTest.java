@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -75,6 +76,5 @@ public class StockTest {
         testArray.add(priceBar3);
         assertEquals(testArray, stock.window(LocalDate.of(2024,1,3),LocalDate.of(2024,1,4)));
     }
-    
 
 }

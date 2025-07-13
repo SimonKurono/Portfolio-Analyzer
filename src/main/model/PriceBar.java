@@ -2,19 +2,19 @@ package model;
 
 import java.time.LocalDate;
 
-/*
- * OHLC record for one trading day of a stock
+/**
+ * Immutable OHLC (Open, high, low, close) record for one trading day of a stock
  */
 public class PriceBar {
 
-    private LocalDate date;
-    private double open;
-    private double high;
-    private double low;
-    private double close;
+    private final LocalDate date;
+    private final double open;
+    private final double high;
+    private final double low;
+    private final double close;
     
-    /*
-    * REQUIRES: high >= low
+    /**
+    * REQUIRES: high >= low, date is not null
     * EFFECTS : Constructs a immutable price bar with open, close, high, low 
     * metrics for a given date
     */
@@ -26,35 +26,35 @@ public class PriceBar {
         this.close = close;
     }
 
-    /*
+    /**
      * EFFECTS: Returns the date of the price bar
      */
     public LocalDate getDate() {
         return date;
     }
 
-    /*
+    /**
      * EFFECTS: Returns the open price of the price bar
      */
     public double getOpen() {
         return open;
     }
 
-    /*
+    /**
     * EFFECTS: Returns the max price of the price bar
     */
     public double getHigh() {
         return high;
     }
 
-    /*
+    /**
     * EFFECTS: Returns the min price of the price bar
     */
     public double getLow() {
         return low;
     }
 
-    /*
+    /**
     * EFFECTS: Returns the close price of the price bar
     */
     public double getClose() {

@@ -4,11 +4,11 @@ import java.util.*;
 import java.time.LocalDate;
 
 /**
- * Represents a single publicly traded equity
+ * Represents a single publicly traded equity that is made up of pricebars
  */
 public class Stock {
-    private String ticker;
-    private List<PriceBar> priceHistory;
+    private final String ticker;
+    private final List<PriceBar> priceHistory;
     
     /**
      * REQUIRES: Valid non-emmpty, all uppercase NYSE ticker (i.e. 'AAPL')
@@ -21,7 +21,7 @@ public class Stock {
 
     /**
      * REQUIRES: PriceBar.date is strictly greater then the
-     * last bar's date (if previously not empty)
+     *           previous bar's date (if previously not empty)
      * MODIFIES: this
      * EFFECTS : appends a new PriceBar to the history
      */
@@ -30,8 +30,9 @@ public class Stock {
     }
 
     /**
-     * EFFECTS: calculates and returns the average closing
-     * of a given windor
+     * REQUIRES: priceWindow.size()>0 and not null
+     * EFFECTS : calculates and returns the average closing
+     *           of a given window
      */
     public double getAvgClose(List<PriceBar> priceWindow) {
         double total = 0;
@@ -72,8 +73,9 @@ public class Stock {
     }
 
     /**
-     * EFFECTS: calculates and returns the maximum closing price
-     * of the stocks entire history
+     * REQUIRES: priceWindow.size()>0 and not null
+     * EFFECTS : calculates and returns the maximum closing price
+     *           in given price window
      */
     public double getMaxClose(List<PriceBar> priceWindow) {
         double max = Double.MIN_VALUE;
@@ -86,8 +88,9 @@ public class Stock {
     }
 
     /**
-     * EFFECTS: calculates and returns the lowest closing price 
-     * of the stocks entire history
+     * REQUIRES: priceWindow.size()>0 and not null
+     * EFFECTS : calculates and returns the lowest closing price 
+     *           in given price window
      */
     public double getMinClose(List<PriceBar> priceWindow) {
         double min = Double.MAX_VALUE;
