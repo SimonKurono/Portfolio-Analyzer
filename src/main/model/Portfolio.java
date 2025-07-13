@@ -1,17 +1,14 @@
 package model;
 import java.util.*;
 
-import model.Stock;
-import model.PriceBar;
-
 public class Portfolio {
-    private List<Stock> portfolio;
+    private List<Stock> portfolioList;
     
     /*
      * EFFECTS: Constructs a new portfolio with no stocks
      */
     public Portfolio(){
-        portfolio = new ArrayList<>();
+        portfolioList = new ArrayList<>();
     }
 
     /*
@@ -20,7 +17,7 @@ public class Portfolio {
      * EFFECTS : Adds stock to the portfolio
      */
     public void addStock(Stock stock){
-        portfolio.add(stock);
+        portfolioList.add(stock);
     }
 
     /*
@@ -29,11 +26,11 @@ public class Portfolio {
      * EFFECTS : Removes stock from the portfolio
      */
     public void removeStock(Stock stock){
-        int index = portfolio.indexOf(stock);
-        portfolio.remove(index);
+        int indexOfStock = portfolioList.indexOf(stock);
+        portfolioList.remove(indexOfStock);
     }
 
-    public List<Stock> getPortfolio(){
-        return portfolio;
+    public List<Stock> getPortfolioList(){
+        return portfolioList;
     }
 }
