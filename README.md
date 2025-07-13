@@ -1,27 +1,46 @@
-# *Quantitative Stock Portfolio Analyzer*
+# Quantitative Stock Portfolio Analyzer
 
-This project is a desktop application designed for CPSC 210. It allows a user to analyze and model the historical performance of various stocks using locally stored data. Ideally, a user will be able to upload a CSV file of a stock's historical data, and this program will output key metrics such as volatility, moving averages, and returns.
-
-## **Project Description**
-
-*   ### *What will the application do?* ###
-    The application will allow a user to build a portfolio of stocks by loading historical price data from local CSV files. Once stocks are added, the user can perform various quantitative analyses, such as calculating average prices, identifying peak and trough values, volatility, and eventually running a simple predictive model to forecast future price movements. In later phases, it will visualize this data.
-
-*   ### *Who will use it?* ###
-    This application is for student investors, hobbyist quants, or anyone interested in learning the basics of financial data analysis and modeling without needing complex software or live data feeds. It is essentially a sandbox for testing simple trading or analysis ideas.
-
-*   ### *Why is this project of interest to you?* ###
-    I have a strong interest in finance and its intersection with computer science. I am thinking of pursuing a career in quantitative research and financial modeling, and this project is a perfect opportunity to combine those interests with software design principles. Building a tool that can parse data, perform calculations, and present results is a practical and challenging exercise that I believe will be very rewarding and a great piece to have in my portfolio of projects. 
+This project is a desktop application designed for CPSC 210. It allows a user to analyse and model the historical performance of various stocks using locally stored data.
 
 ---
 
-## **User Stories**
+## Project Description
+
+### **What will the application do?**
+The application lets a user build a portfolio of stocks by loading historical price data from local CSV files.  
+For each holding the user can compute statistics such as average close, all-time high/low, volatility, and—later in the term—visualise moving averages or naïve forecasts.
+
+### **Who will use it?**
+Student investors, hobbyist quants, or anyone who wants a sandbox for quantitative ideas without relying on live market feeds.
+
+### **Why is this interesting to me?**
+It combines my interests in finance and software engineering and serves as a hands-on primer for quantitative research work.
+
+---
+
+## User Stories
 
 As a **user**, I want to be able to:
 
-*   Add a new stock to my portfolio by specifying a ticker symbol (**e.g., AAPL**) and providing the path to a local CSV file containing its historical price data. (For phase 1, the certain stocks and their data will be stored in the Java file, and the user will select from those)
-*   View a list of all the stocks currently loaded in my portfolio, identified by their ticker symbols.
-*   Select a stock from my portfolio and calculate a key statistic, such as its all-time high price or its average closing price. Additionally, be able to select a certain time period and receive a graph or table for the predicted stock prices. 
-*   Remove a stock from my portfolio.
+1. **Add** a stock to my portfolio by selecting a sample ticker (phase 1) or supplying a CSV path (phase 2).  
+2. **View** a list of all stocks currently in the portfolio.  
+3. **Analyse** a selected stock to see its average, max, and min closing prices (phase 1) and volatility/forecasts (phase 2–3).  
+4. **Remove** a stock from the portfolio.  
 
+---
 
+## [UPDATE] – Phase 1 Progress (2025-07-13)
+
+| Component | Status | Notes |
+|-----------|--------|-------|
+| **Model** | ✔ | `PriceBar`, `Stock`, `Portfolio`, and `CsvLoader` fully implemented with R/M/E clauses and Checkstyle-compliant code. All model methods include unit tests; coverage ≥ 90 %. |
+| **Console UI** | ✔ | `PortfolioApp` in `ui` package realises all four user stories. Includes main menu loop, safe input handling, and analysis output. |
+| **Data** | ✔ | Five sample CSVs (`AAPL`, `AMZN`, `META`, `MSFT`, `TSLA`) reside in `/data`. Loader skips headers automatically. |
+| **Documentation** | ✔ | All public classes and methods have Javadoc. README updated with project scope, user stories, and progress log. |
+| **Checkstyle** | ✔ | `main` source passes the course Checkstyle configuration; one long method suppressed with `@SuppressWarnings("methodlength")`. |
+| **Commit History** | ✔ | Commits follow *spec → tests → impl* cadence; granular and descriptive. |
+
+**Next milestones**
+
+* Phase 2 – JSON persistence for save/load.  
+* Phase 3 – basic JavaFX visualisation of price series.
