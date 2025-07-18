@@ -129,7 +129,7 @@ public class Stock {
 
     /**
      * REQUIRES: obj has keys ticker and priceHistory
-     * EFFECTS : returns a new Stock build from JSON data
+     * EFFECTS : returns a new Stock built from JSON data
      */
     public static Stock fromJson(JSONObject obj) {
         Stock tempStock = new Stock(obj.getString("ticker"));

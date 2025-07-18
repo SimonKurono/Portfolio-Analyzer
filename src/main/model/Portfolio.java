@@ -1,10 +1,13 @@
 package model;
 
 import java.util.List;
+
+import javax.sound.sampled.Port;
+
 import java.util.ArrayList;
 
 import org.json.JSONObject;
-
+import org.json.JSONArray;
 /** 
 * Represents a user portfolio of their stocks. 
 */
@@ -71,7 +74,7 @@ public class Portfolio {
      * EFFECTS: Returns the Stock with the given ticker 
      *          if no stock exists in portfolio, null is returned
      */
-    public Stock getTicker(String ticker) {
+    public Stock getStockByTicker(String ticker) {
         for (Stock stock : portfolioList) {
             if (ticker.equalsIgnoreCase(stock.getTicker())) {
                 return stock;
@@ -84,7 +87,11 @@ public class Portfolio {
      * EFFECTS: Returns JSON object of current portfolio
      */
     public JSONObject toJson() {
-        return null;
+        JSONArray portfolioJsonArray = new JSONArray();
+        for (Stock stock : portfolioList) {
+            portfolioJsonArray.put(stock.toJson());
+        }
+        return new JSONObject().put("stocks",portfolioJsonArray);
     }
 
     /**
@@ -93,6 +100,13 @@ public class Portfolio {
      * EFFECTS : Returns new Portfolio constructed from JSON data
      */
     public static Portfolio fromJson(JSONObject obj) {
-        return null; //stub
+        Portfolio tempPortfolio = new Portfolio();
+        JSONArray portfolioJsonArray = obj.getJSONArray("stocks");
+
+        for (int i = 0; i < portfolioJsonArray.length(); i++) {
+            tempPortfolio.addStock(Stock.fromJson(portfolioJsonArray.getJSONObject(i)));
+        }
+        
+        return tempPortfolio; 
     }
 }

@@ -26,8 +26,8 @@ public class PortfolioJsonTest {
         Portfolio copyPortfolio = Portfolio.fromJson(jObj);
 
         assertEquals(originalPortfolio.getPortfolioList().size(),copyPortfolio.getPortfolioList().size());
-        assertNull(originalPortfolio.getTicker("AAPL"));
-        assertNull(originalPortfolio.getTicker("AAPL"));
+        assertNull(originalPortfolio.getStockByTicker("AAPL"));
+        assertNull(originalPortfolio.getStockByTicker("AAPL"));
     }
 
     public void testRoundTripSingle() {
