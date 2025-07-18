@@ -1,7 +1,6 @@
 package model;
 
 import java.time.LocalDate;
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
@@ -68,7 +67,12 @@ public class PriceBar {
      *          with keys open, high, low, close
      */
     public JSONObject toJson() {
-        return null; //stub
+        return new JSONObject()
+            .put("date",date.toString())
+            .put("open",open)
+            .put("high",high)
+            .put("low",low)
+            .put("close",close); 
     }
 
 
@@ -76,7 +80,14 @@ public class PriceBar {
      * REQUIRES: obj has the same five keys used by toJSON
      * EFFECTS : returns a new PriceBar built from data in JSON
      */
-    public static PriceBar fromJSON() {
-        return null; //stub
+    public static PriceBar fromJson(JSONObject obj) {
+        return new PriceBar(
+            LocalDate.parse(obj.getString("date")),
+            obj.getDouble("open"),
+            obj.getDouble("high"),
+            obj.getDouble("low"),
+            obj.getDouble("close")
+        );
+             
     }
 }
