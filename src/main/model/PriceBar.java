@@ -1,6 +1,8 @@
 package model;
 
 import java.time.LocalDate;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * Immutable OHLC (Open, high, low, close) record for one trading day of a stock
@@ -59,5 +61,22 @@ public class PriceBar {
     */
     public double getClose() {
         return close;
+    }
+
+    /*
+     * EFFECTS: Returns the PriceBar as a JSON Object
+     *          with keys open, high, low, close
+     */
+    public JSONObject toJson() {
+        return null; //stub
+    }
+
+
+    /*
+     * REQUIRES: obj has the same five keys used by toJSON
+     * EFFECTS : returns a new PriceBar built from data in JSON
+     */
+    public static PriceBar fromJSON() {
+        return null; //stub
     }
 }
