@@ -62,7 +62,7 @@ public class PriceBar {
         return close;
     }
 
-    /*
+    /**
      * EFFECTS: Returns the PriceBar as a JSON Object
      *          with keys open, high, low, close
      */
@@ -76,7 +76,7 @@ public class PriceBar {
     }
 
 
-    /*
+    /**
      * REQUIRES: obj has the same five keys used by toJSON
      * EFFECTS : returns a new PriceBar built from data in JSON
      */

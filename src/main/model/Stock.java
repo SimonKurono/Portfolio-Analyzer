@@ -113,7 +113,7 @@ public class Stock {
         return priceHistory; 
     }
 
-    /*
+    /**
      * EFFECTS: Returns a JSON object of this stock
      */
     public JSONObject toJson() {
@@ -127,7 +127,7 @@ public class Stock {
             .put("prices",arr);
     }
 
-    /*
+    /**
      * REQUIRES: obj has keys ticker and priceHistory
      * EFFECTS : returns a new Stock build from JSON data
      */
