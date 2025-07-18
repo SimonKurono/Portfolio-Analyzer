@@ -2,8 +2,6 @@ package model;
 
 import java.util.List;
 
-import javax.sound.sampled.Port;
-
 import java.util.ArrayList;
 
 import org.json.JSONObject;
@@ -106,7 +104,7 @@ public class Portfolio {
         for (int i = 0; i < portfolioJsonArray.length(); i++) {
             tempPortfolio.addStock(Stock.fromJson(portfolioJsonArray.getJSONObject(i)));
         }
-        
+
         return tempPortfolio; 
     }
 }
