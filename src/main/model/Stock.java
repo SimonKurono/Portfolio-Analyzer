@@ -123,7 +123,7 @@ public class Stock {
      * REQUIRES: obj has keys ticker and priceHistory
      * EFFECTS : returns a new Stock build from JSON data
      */
-    public Stock fromJson(JSONObject obj) {
+    public static Stock fromJson(JSONObject obj) {
         return null; //stub
     }
     
