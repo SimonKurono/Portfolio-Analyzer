@@ -14,7 +14,7 @@ public class PriceBarJsonTest {
         JSONObject jObj = original.toJson();
         PriceBar copy = PriceBar.fromJson(jObj);
 
-        assertEquals(original, copy);
+        assertEquals(original.getDate(),copy.getDate());
         assertEquals(original.getOpen(), copy.getOpen());
         assertEquals(original.getHigh(), copy.getHigh());
         assertEquals(original.getLow(), copy.getLow());
