@@ -1,7 +1,10 @@
 package model;
 
-import java.util.*;
+import java.util.List;
+import java.util.ArrayList;
 import java.time.LocalDate;
+
+import org.json.JSONObject;
 
 /**
  * Represents a single publicly traded equity that is made up of pricebars
@@ -107,6 +110,21 @@ public class Stock {
      */
     public List<PriceBar> getPriceHistory() {
         return priceHistory; 
+    }
+
+    /*
+     * EFFECTS: Returns a JSON object of this stock
+     */
+    public JSONObject toJson() {
+        return null; //stub
+    }
+
+    /*
+     * REQUIRES: obj has keys ticker and priceHistory
+     * EFFECTS : returns a new Stock build from JSON data
+     */
+    public Stock fromJson(JSONObject obj) {
+        return null; //stub
     }
     
 }
