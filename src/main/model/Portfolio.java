@@ -1,6 +1,9 @@
 package model;
 
-import java.util.*;
+import java.util.List;
+import java.util.ArrayList;
+
+import org.json.JSONObject;
 
 /** 
 * Represents a user portfolio of their stocks. 
@@ -74,5 +77,21 @@ public class Portfolio {
             }
         }
         return null;
+    }
+
+    /**
+     * EFFECTS: Returns JSON object of current portfolio
+     */
+    public JSONObject toJson() {
+        return null; //stub
+    }
+
+    /**
+     * REQUIRES: obj has key portfolio whose value is a JSONArray of Stock JSON
+     *           objects produced by Stock.toJson
+     * EFFECTS : Returns new Portfolio constructed from JSON data
+     */
+    public static Portfolio fromJson(JSONObject obj) {
+        return null; //stub
     }
 }
