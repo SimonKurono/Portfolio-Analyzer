@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.time.LocalDate;
 
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 /**
  * Represents a single publicly traded equity that is made up of pricebars
@@ -116,7 +117,14 @@ public class Stock {
      * EFFECTS: Returns a JSON object of this stock
      */
     public JSONObject toJson() {
-        return null; //stub
+        JSONArray arr = new JSONArray();
+        for (PriceBar pb : priceHistory) {
+            arr.put(pb.toJson());
+        }
+
+        return new JSONObject()
+            .put("ticker", ticker)
+            .put("prices",arr);
     }
 
     /*
@@ -124,7 +132,13 @@ public class Stock {
      * EFFECTS : returns a new Stock build from JSON data
      */
     public static Stock fromJson(JSONObject obj) {
-        return null; //stub
+        Stock tempStock = new Stock(obj.getString("ticker"));
+        JSONArray array = obj.getJSONArray("prices");
+
+        for(int i = 0; i < array.length(); i++) {
+            tempStock.addPriceBar(PriceBar.fromJson(array.getJSONObject(i)));
+        }
+        return tempStock;
     }
     
 }
