@@ -60,6 +60,6 @@ public class PortfolioTest {
         portfolio.addStock(apple);
         portfolio.addStock(tesla);
 
-        assertEquals(apple,portfolio.get("AAPL"));
+        assertEquals(apple,portfolio.getTicker("AAPL"));
     }
 }
