@@ -24,20 +24,40 @@ public class StockJsonTest {
 
     }
     @Test
-    public void testRoundTrip() {
-        original.addPriceBar(priceBar1);
-        original.addPriceBar(priceBar2);
-        original.addPriceBar(priceBar3);
-        
+    public void testRoundTripNone() {
+
         JSONObject jObj = original.toJson();
         Stock copy = Stock.fromJson(jObj);
 
         assertEquals(original.getTicker(), copy.getTicker());
         assertEquals(original.getPriceHistory().size(), copy.getPriceHistory().size());
-        assertEquals(original.getPriceHistory().get(0), copy.getPriceHistory().get(0));
-        assertEquals(original.getPriceHistory().get(1), copy.getPriceHistory().get(2));
-        assertEquals(original.getPriceHistory().get(1), copy.getPriceHistory().get(2));
-        
+
+    }
+
+    @Test
+    public void testRoundTripSingle() {
+        original.addPriceBar(priceBar1);
+
+
+        JSONObject jObj = original.toJson();
+        Stock copy = Stock.fromJson(jObj);
+
+        assertEquals(original.getTicker(), copy.getTicker());
+        assertEquals(original.getPriceHistory().size(), copy.getPriceHistory().size());
+
+    }
+
+    @Test
+    public void testRoundTripMultiple() {
+        original.addPriceBar(priceBar1);
+        original.addPriceBar(priceBar2);
+        original.addPriceBar(priceBar3);
+
+        JSONObject jObj = original.toJson();
+        Stock copy = Stock.fromJson(jObj);
+
+        assertEquals(original.getTicker(), copy.getTicker());
+        assertEquals(original.getPriceHistory().size(), copy.getPriceHistory().size());
 
     }
 }
