@@ -53,8 +53,8 @@ public class Portfolio {
     /**
      * REQUIRES: ticker is a valid ticker that is in the portfolio
      *           (all uppercase)
-     * EFFECTS : Checks if the current portfolio includes a stock
-     *           with given ticker 
+     * EFFECTS : Return true if the current portfolio includes a stock
+     *           with given ticker, false otherwise
      */
     public boolean contains(String ticker) {
         for (Stock stock : portfolioList) {
@@ -68,9 +68,10 @@ public class Portfolio {
     /**
      * REQUIRES: ticker is a valid ticker that is in the portfolio
      *           (all uppercase)
-     * EFFECTS: Returns the Stock with the given ticker
+     * EFFECTS: Returns the Stock with the given ticker 
+     *          if no stock exists in portfolio, null is returned
      */
-    public Stock get(String ticker) {
+    public Stock getTicker(String ticker) {
         for (Stock stock : portfolioList) {
             if (ticker.equalsIgnoreCase(stock.getTicker())) {
                 return stock;
@@ -83,7 +84,7 @@ public class Portfolio {
      * EFFECTS: Returns JSON object of current portfolio
      */
     public JSONObject toJson() {
-        return null; //stub
+        return null;
     }
 
     /**
