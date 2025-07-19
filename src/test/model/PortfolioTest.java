@@ -62,4 +62,17 @@ public class PortfolioTest {
 
         assertEquals(apple,portfolio.getStockByTicker("AAPL"));
     }
+
+    @Test
+    public void testClear() {
+        assertTrue(portfolio.getPortfolioList().isEmpty());
+
+        portfolio.addStock(apple);
+        portfolio.clear();
+        assertTrue(portfolio.getPortfolioList().isEmpty());
+
+        portfolio.addStock(apple);
+        portfolio.addStock(tesla);
+        assertTrue(portfolio.getPortfolioList().isEmpty());
+    }
 }
