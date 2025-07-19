@@ -29,7 +29,7 @@ public class JsonReaderTest {
     }
 
     @Test
-    public void testRoundTrip() throws IOException{
+    public void testRoundTrip() throws IOException {
         apple.addPriceBar(priceBar);
         originalPortfolio.addStock(apple);
 

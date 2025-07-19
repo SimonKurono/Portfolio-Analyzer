@@ -11,8 +11,8 @@ public class PriceBarJsonTest {
     public void testRoundTrip() {
         PriceBar original = new PriceBar(LocalDate.of(2024,01,02),10,15,5,12);
 
-        JSONObject jObj = original.toJson();
-        PriceBar copy = PriceBar.fromJson(jObj);
+        JSONObject obj = original.toJson();
+        PriceBar copy = PriceBar.fromJson(obj);
 
         assertEquals(original.getDate(),copy.getDate());
         assertEquals(original.getOpen(), copy.getOpen());

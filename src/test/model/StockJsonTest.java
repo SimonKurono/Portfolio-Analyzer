@@ -13,7 +13,9 @@ import org.json.JSONObject;
 public class StockJsonTest {
 
     private Stock original;
-    private PriceBar priceBar1, priceBar2, priceBar3;
+    private PriceBar priceBar1;
+    private PriceBar priceBar2;
+    private PriceBar priceBar3;
 
     @BeforeEach
     public void runBefore() {
@@ -23,11 +25,12 @@ public class StockJsonTest {
         priceBar3 = new PriceBar(LocalDate.of(2024,1,4), 14, 23, 1, 16);
 
     }
+
     @Test
     public void testRoundTripNone() {
 
-        JSONObject jObj = original.toJson();
-        Stock copy = Stock.fromJson(jObj);
+        JSONObject obj = original.toJson();
+        Stock copy = Stock.fromJson(obj);
 
         assertEquals(original.getTicker(), copy.getTicker());
         assertEquals(original.getPriceHistory().size(), copy.getPriceHistory().size());
@@ -39,8 +42,8 @@ public class StockJsonTest {
         original.addPriceBar(priceBar1);
 
 
-        JSONObject jObj = original.toJson();
-        Stock copy = Stock.fromJson(jObj);
+        JSONObject obj = original.toJson();
+        Stock copy = Stock.fromJson(obj);
 
         assertEquals(original.getTicker(), copy.getTicker());
         assertEquals(original.getPriceHistory().size(), copy.getPriceHistory().size());
@@ -53,8 +56,8 @@ public class StockJsonTest {
         original.addPriceBar(priceBar2);
         original.addPriceBar(priceBar3);
 
-        JSONObject jObj = original.toJson();
-        Stock copy = Stock.fromJson(jObj);
+        JSONObject obj = original.toJson();
+        Stock copy = Stock.fromJson(obj);
 
         assertEquals(original.getTicker(), copy.getTicker());
         assertEquals(original.getPriceHistory().size(), copy.getPriceHistory().size());

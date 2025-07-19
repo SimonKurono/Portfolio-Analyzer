@@ -1,52 +1,102 @@
 package model;
 
+import org.json.JSONObject;
+import org.json.JSONArray;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 
-import org.json.JSONObject;
+import java.time.LocalDate;
+import java.util.List;
 
-public class PortfolioJsonTest {
-    
-    private Portfolio originalPortfolio;
-    private Stock aapl, tsla, amzn;
-    
+import static org.junit.jupiter.api.Assertions.*;
+
+class PortfolioJsonTest {
+
+    private Portfolio original;
+    private Stock aapl;
+    private PriceBar pb1;
+    private PriceBar pb2;
+
     @BeforeEach
-    public void runBefore() {
-        originalPortfolio = new Portfolio();
+    void setup() {
+        original = new Portfolio();
         aapl = new Stock("AAPL");
-        tsla = new Stock("TSLA");
-        amzn = new Stock("AMZN");
+        pb1 = new PriceBar(LocalDate.of(2024, 1, 2), 10, 15, 5, 12);
+        pb2 = new PriceBar(LocalDate.of(2024, 1, 3), 12, 18, 7, 14);
     }
 
     @Test
-    public void testRoundTripNone() {
-        JSONObject jObj = originalPortfolio.toJson();
-        Portfolio copyPortfolio = Portfolio.fromJson(jObj);
-
-        assertEquals(originalPortfolio.getPortfolioList().size(),copyPortfolio.getPortfolioList().size());
-        assertNull(originalPortfolio.getStockByTicker("AAPL"));
-        assertNull(originalPortfolio.getStockByTicker("AAPL"));
+    void testJsonStructureEmpty() {
+        JSONObject obj = original.toJson();
+        assertTrue(obj.has("portfolio"), "JSON should have 'portfolio' key");
+        JSONArray arr = obj.getJSONArray("portfolio");
+        assertEquals(0, arr.length(), "Empty portfolio should serialize to empty array");
     }
 
-    public void testRoundTripSingle() {
-        originalPortfolio.addStock(aapl);
-        JSONObject jObj = originalPortfolio.toJson();
-        Portfolio copyPortfolio = Portfolio.fromJson(jObj);
-
-        assertEquals(originalPortfolio.getPortfolioList().size(),copyPortfolio.getPortfolioList().size());
+    @Test
+    void testEmptyRoundTrip() {
+        JSONObject obj = original.toJson();
+        Portfolio copy = Portfolio.fromJson(obj);
+        assertTrue(copy.getPortfolioList().isEmpty(), "Round‑trip of empty portfolio yields empty");
     }
 
-    public void testRoundTripMultiple() {
-        originalPortfolio.addStock(aapl);
-        originalPortfolio.addStock(tsla);
-        originalPortfolio.addStock(amzn);
+    @Test
+    void testSingleStockRoundTrip() {
+        original.addStock(aapl);
+        JSONObject obj = original.toJson();
+        Portfolio copy = Portfolio.fromJson(obj);
 
-        JSONObject jObj = originalPortfolio.toJson();
-        Portfolio copyPortfolio = Portfolio.fromJson(jObj);
-
-        assertEquals(originalPortfolio.getPortfolioList().size(),copyPortfolio.getPortfolioList().size());
+        // size and ticker
+        assertEquals(1,    copy.getPortfolioList().size());
+        Stock loaded = copy.getStockByTicker("AAPL");
+        assertNotNull(loaded);
+        assertEquals("AAPL", loaded.getTicker());
+        assertTrue(loaded.getPriceHistory().isEmpty(), "New stock should have no price history");
     }
 
+    @Test
+    void testMultipleStocksRoundTripAndOrder() {
+        Stock tsla = new Stock("TSLA");
+        Stock amzn = new Stock("AMZN");
+
+        original.addStock(aapl);
+        original.addStock(tsla);
+        original.addStock(amzn);
+
+        JSONObject obj = original.toJson();
+        Portfolio copy = Portfolio.fromJson(obj);
+
+        List<Stock> list = copy.getPortfolioList();
+        assertEquals(3, list.size());
+        assertEquals("AAPL", list.get(0).getTicker());
+        assertEquals("TSLA", list.get(1).getTicker());
+        assertEquals("AMZN", list.get(2).getTicker());
+    }
+
+    @Test
+    void testPriceHistoryRoundTrip() {
+        aapl.addPriceBar(pb1);
+        aapl.addPriceBar(pb2);
+        original.addStock(aapl);
+
+        JSONObject obj = original.toJson();
+        Portfolio copy = Portfolio.fromJson(obj);
+
+        Stock loaded = copy.getStockByTicker("AAPL");
+        assertNotNull(loaded);
+        List<PriceBar> history = loaded.getPriceHistory();
+        assertEquals(2, history.size());
+        assertEquals(pb1.getClose(), history.get(0).getClose(), 0.0001);
+        assertEquals(pb2.getDate(), history.get(1).getDate());
+    }
+
+    @Test
+    void testGetPortfolioListUnmodifiable() {
+        original.addStock(aapl);
+        Portfolio copy = Portfolio.fromJson(original.toJson());
+        List<Stock> list = copy.getPortfolioList();
+        assertThrows(UnsupportedOperationException.class,
+                     () -> list.add(new Stock("META")),
+                     "getPortfolioList should return unmodifiable list");
+    }
 }

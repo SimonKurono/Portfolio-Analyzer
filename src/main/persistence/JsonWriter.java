@@ -10,7 +10,7 @@ import java.io.PrintWriter;
 public class JsonWriter {
     private final String destination;
     private PrintWriter writer;
-    private final int TABS = 4;
+    private static final int TABS = 4;
 
     /**
      * REQUIRES: destination is a valid filesystem path
@@ -35,7 +35,7 @@ public class JsonWriter {
      * MODIFIES: this, the file at destination
      * EFFECTS : writes the JSON representation of portfolio
      */
-    public void write (Portfolio portfolio) {
+    public void write(Portfolio portfolio) {
         writer.print(portfolio.toJson().toString(TABS));
     }
 
@@ -45,7 +45,7 @@ public class JsonWriter {
      * EFFECTS : closes the writer
      */
     public void close() {
-        if(writer != null) {
+        if (writer != null) {
             writer.close();
         }
     }

@@ -135,7 +135,7 @@ public class Stock {
         Stock tempStock = new Stock(obj.getString("ticker"));
         JSONArray array = obj.getJSONArray("prices");
 
-        for(int i = 0; i < array.length(); i++) {
+        for (int i = 0; i < array.length(); i++) {
             tempStock.addPriceBar(PriceBar.fromJson(array.getJSONObject(i)));
         }
         return tempStock;

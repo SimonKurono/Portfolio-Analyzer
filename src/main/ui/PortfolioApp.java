@@ -270,7 +270,7 @@ public final class PortfolioApp {
 
         } catch (Exception e) {
             System.out.println("Failed to save portfolio:");
-            System.out.println("Error message: "+e.getMessage());
+            System.out.println("Error message: " + e.getMessage());
         }
     }
 
@@ -292,11 +292,12 @@ public final class PortfolioApp {
 
             System.out.println("Portfolio loaded");
 
-        } catch(Exception e) {
+        } catch (Exception e) {
             System.out.println("Failed to load portfolio:");
-            System.out.println("Error message: "+e.getMessage());
+            System.out.println("Error message: " + e.getMessage());
         }
     }
+    
     /**
      * MODIFIES: scan 
      * EFFECTS : prints a message to end the program and closes scanner

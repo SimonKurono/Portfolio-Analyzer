@@ -34,12 +34,19 @@ public class PortfolioTest {
 
     @Test 
     public void testRemoveStock() {
+        portfolio.removeStock("AAPL");
+        assertFalse(portfolio.contains("AAPL"));
+
         portfolio.addStock(apple);
         portfolio.addStock(tesla);
+        portfolio.removeStock("AMZN");
+        assertFalse(portfolio.contains("AMZN"));
+
         portfolio.removeStock("AAPL");
         assertFalse(portfolio.getPortfolioList().contains(apple));
         portfolio.removeStock("TSLA");
         assertFalse(portfolio.getPortfolioList().contains(tesla));
+
     }
 
     @Test
@@ -61,6 +68,7 @@ public class PortfolioTest {
         portfolio.addStock(tesla);
 
         assertEquals(apple,portfolio.getStockByTicker("AAPL"));
+        assertNull(portfolio.getStockByTicker("AMZN"));
     }
 
     @Test
