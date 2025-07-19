@@ -28,7 +28,7 @@ public class JsonReader {
      *           throws IOExecption if error occurs
      */
     public Portfolio read() throws IOException {
-        
+
         return null;
     }
 }
