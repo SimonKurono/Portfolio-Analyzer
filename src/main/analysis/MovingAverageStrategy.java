@@ -8,9 +8,9 @@ import model.Stock;
 public class MovingAverageStrategy implements AnalysisStrategy{
     private final int shortWindow;
     private final int longWindow;
-    private final int threshold;
+    private final double threshold;
 
-    public MovingAverageStrategy(int shortWindow, int longWindow, int threshold) {
+    public MovingAverageStrategy(int shortWindow, int longWindow, double threshold) {
         this.shortWindow = shortWindow;
         this.longWindow = longWindow;
         this.threshold = threshold;

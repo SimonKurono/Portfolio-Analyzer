@@ -18,7 +18,7 @@ class PortfolioJsonTest {
     private PriceBar pb2;
 
     @BeforeEach
-    void setup() {
+    public void runBefore() {
         original = new Portfolio();
         aapl = new Stock("AAPL");
         pb1 = new PriceBar(LocalDate.of(2024, 1, 2), 10, 15, 5, 12);
@@ -26,7 +26,7 @@ class PortfolioJsonTest {
     }
 
     @Test
-    void testJsonStructureEmpty() {
+    public void testJsonStructureEmpty() {
         JSONObject obj = original.toJson();
         assertTrue(obj.has("portfolio"), "JSON should have 'portfolio' key");
         JSONArray arr = obj.getJSONArray("portfolio");
@@ -34,14 +34,14 @@ class PortfolioJsonTest {
     }
 
     @Test
-    void testEmptyRoundTrip() {
+    public void testEmptyRoundTrip() {
         JSONObject obj = original.toJson();
         Portfolio copy = Portfolio.fromJson(obj);
         assertTrue(copy.getPortfolioList().isEmpty(), "Round‑trip of empty portfolio yields empty");
     }
 
     @Test
-    void testSingleStockRoundTrip() {
+    public void testSingleStockRoundTrip() {
         original.addStock(aapl);
         JSONObject obj = original.toJson();
         Portfolio copy = Portfolio.fromJson(obj);
@@ -55,7 +55,7 @@ class PortfolioJsonTest {
     }
 
     @Test
-    void testMultipleStocksRoundTripAndOrder() {
+    public void testMultipleStocksRoundTripAndOrder() {
         Stock tsla = new Stock("TSLA");
         Stock amzn = new Stock("AMZN");
 
@@ -74,7 +74,7 @@ class PortfolioJsonTest {
     }
 
     @Test
-    void testPriceHistoryRoundTrip() {
+    public void testPriceHistoryRoundTrip() {
         aapl.addPriceBar(pb1);
         aapl.addPriceBar(pb2);
         original.addStock(aapl);

@@ -25,7 +25,7 @@ public class JsonWriterTest {
     }
 
     @Test
-    void testOpenWriteCloseCreatesFile() throws IOException {
+    public void testOpenWriteCloseCreatesFile() throws IOException {
         JsonWriter writer = new JsonWriter(destination);
 
         writer.open();
@@ -41,7 +41,7 @@ public class JsonWriterTest {
 
 
     @Test
-    void testWriteNonEmptyPortfolio() throws IOException {
+    public void testWriteNonEmptyPortfolio() throws IOException {
         Portfolio portfolio = new Portfolio();
         portfolio.addStock(new Stock("AAPL"));
 
