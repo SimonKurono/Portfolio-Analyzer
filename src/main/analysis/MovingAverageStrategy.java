@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Simple moving‑average crossover strategy with dead‑zone threshold.
  */
-public class MovingAverageStrategy implements AnalysisStrategy{
+public class MovingAverageStrategy implements AnalysisStrategy {
     private final int shortWindow;
     private final int longWindow;
     private final double threshold;
@@ -27,14 +27,14 @@ public class MovingAverageStrategy implements AnalysisStrategy{
         List<PriceBar> history = stock.getPriceHistory();
         int length = history.size();
 
-        List<PriceBar> longW = history.subList(length-longWindow, length);
-        List<PriceBar> shortW = history.subList(length-shortWindow, length);
+        List<PriceBar> longW = history.subList(length - longWindow, length);
+        List<PriceBar> shortW = history.subList(length - shortWindow, length);
 
         double longAvg = stock.getAvgClose(longW);
         double shortAvg = stock.getAvgClose(shortW);
         double diff = shortAvg - longAvg;
 
-        if(diff > threshold) {
+        if (diff > threshold) {
             return Recommendation.BUY;
         } else if (diff < -threshold) {
             return Recommendation.SELL;
