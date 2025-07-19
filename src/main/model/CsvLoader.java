@@ -12,7 +12,7 @@ import java.util.List;
 public final class CsvLoader {
 
     private CsvLoader() {
-        //constructor not needed as this is just a utility
+        
     }          
     
     /**

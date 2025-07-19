@@ -40,7 +40,7 @@ public class JsonWriter {
     }
 
     /**
-     * REQUIRES: open() has been called
+     * REQUIRES: open() has been called, writer is not null
      * MODIFIES: this, file at destination
      * EFFECTS : closes the writer
      */
