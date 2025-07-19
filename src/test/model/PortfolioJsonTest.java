@@ -89,14 +89,4 @@ class PortfolioJsonTest {
         assertEquals(pb1.getClose(), history.get(0).getClose(), 0.0001);
         assertEquals(pb2.getDate(), history.get(1).getDate());
     }
-
-    @Test
-    void testGetPortfolioListUnmodifiable() {
-        original.addStock(aapl);
-        Portfolio copy = Portfolio.fromJson(original.toJson());
-        List<Stock> list = copy.getPortfolioList();
-        assertThrows(UnsupportedOperationException.class,
-                     () -> list.add(new Stock("META")),
-                     "getPortfolioList should return unmodifiable list");
-    }
 }

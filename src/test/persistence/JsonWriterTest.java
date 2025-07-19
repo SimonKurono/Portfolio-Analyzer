@@ -3,6 +3,7 @@ package persistence;
 import model.Portfolio;
 import model.Stock;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,36 +16,40 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class JsonWriterTest {
 
+    private JsonWriter writer;
+    private final String destination = "data/testPortfolio.json";
+
+    @BeforeEach
+    public void runBefore() {
+        writer = new JsonWriter(destination);
+    }
+
     @Test
     void testOpenWriteCloseCreatesFile() throws IOException {
-        String dest = "data/testPortfolio.json";
-        JsonWriter writer = new JsonWriter(dest);
+        JsonWriter writer = new JsonWriter(destination);
 
-        
         writer.open();
         writer.write(new Portfolio());
         writer.close();
 
-        Path path = Path.of(dest);
+        Path path = Path.of(destination);
         assertTrue(Files.exists(path), "File should exist after write");
 
         String json = Files.readString(path);
         assertTrue(json.contains("\"portfolio\""));
     }
 
+
     @Test
     void testWriteNonEmptyPortfolio() throws IOException {
-        String dest = "data/testPortfolio2.json";
         Portfolio portfolio = new Portfolio();
-
         portfolio.addStock(new Stock("AAPL"));
 
-        JsonWriter writer = new JsonWriter(dest);
         writer.open();
         writer.write(portfolio);
         writer.close();
 
-        String json = Files.readString(Path.of(dest));
+        String json = Files.readString(Path.of(destination));
 
         assertTrue(json.contains("\"AAPL\""));
     }

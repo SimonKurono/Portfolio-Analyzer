@@ -82,7 +82,7 @@ public class Stock {
      *           in given price window
      */
     public double getMaxClose(List<PriceBar> priceWindow) {
-        double max = Double.MIN_VALUE;
+        double max = priceWindow.get(0).getClose();
         for (PriceBar pb : priceWindow) {
             if (pb.getClose() > max) {
                 max = pb.getClose();
