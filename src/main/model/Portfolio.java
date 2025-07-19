@@ -82,6 +82,14 @@ public class Portfolio {
     }
 
     /**
+     * MODIFIES: this
+     * EFFECTS : Clears portfolio of all stocks
+     */
+    public void clear() {
+        //stub
+    }
+
+    /**
      * EFFECTS: Returns JSON object of current portfolio
      */
     public JSONObject toJson() {
