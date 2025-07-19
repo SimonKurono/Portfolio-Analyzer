@@ -26,8 +26,8 @@ As a **user**, I want to be able to:
 2. **View** a list of all stocks currently in the portfolio.  
 3. **Analyse** a selected stock to see its average, max, and min closing prices (phase 1) and volatility/forecasts (phase 2–3).  
 4. **Remove** a stock from the portfolio.  
-5. **Save** My portfolio and uploaded stock CSVs to files
-6. **Create** multiple portfolios and stock CSVs and be able to load and save them
+5. **Save** my portfolio and uploaded stock CSVs to files
+6. **Load** my portfolio on re-entry to the app
 
 ---
 
