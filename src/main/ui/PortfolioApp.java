@@ -6,10 +6,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+
 import model.CsvLoader;
 import model.Portfolio;
 import model.Stock;
 import model.PriceBar;
+
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 /**
  * Console user-interface for Phase 1 of the Stock Portfolio Analyzer.
@@ -83,6 +87,12 @@ public final class PortfolioApp {
                 case "r":
                     removeStock();
                     break;
+                case "s":
+                    savePortfolio();
+                    break;
+                case "l":
+                    loadPortfolio();
+                    break;
                 case "q":
                     quit();
                     return;
@@ -99,9 +109,8 @@ public final class PortfolioApp {
     private void displayMenu() {
         System.out.println();
         System.out.println("=== Stock Portfolio Analyzer ===");
-        System.out.println("[a] add a stock    [n] analyze a stock");
-        System.out.println("[v] view portfolio [r] remove a stock");
-        System.out.println("[q] quit");
+        System.out.println("[a] add a stock     [n] analyze a stock    [v] view portfolio  [r] remove a stock");
+        System.out.println("[s] save portfolio  [l] load portfolio     [q] quit");
         System.out.print("Select: ");
     }
 
@@ -246,6 +255,23 @@ public final class PortfolioApp {
         }
     }
 
+    /**
+     * MODIFIES: filesystem
+     * EFFECTS : Saves current portfolio as JSON to data file
+     */
+    private void savePortfolio() {
+        //stub
+    }
+
+    /**
+     * REQUIRES: data/portfolio.json exists and is valid JSON
+     * MODIFIES: this.portfolio
+     * EFFECTS : loads a portfolio from data/portfolio.json,
+     *           replacing the old one
+     */
+    private void loadPortfolio() {
+        //stub
+    }
     /**
      * MODIFIES: scan 
      * EFFECTS : prints a message to end the program and closes scanner
