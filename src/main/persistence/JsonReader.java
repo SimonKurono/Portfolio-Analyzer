@@ -28,7 +28,9 @@ public class JsonReader {
      *           throws IOExecption if error occurs
      */
     public Portfolio read() throws IOException {
+        String jsonData = Files.readString(Paths.get(source));
+        JSONObject obj = new JSONObject(jsonData);
 
-        return null;
+        return Portfolio.fromJson(obj);
     }
 }

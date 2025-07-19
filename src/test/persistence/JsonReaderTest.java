@@ -5,15 +5,12 @@ import model.Stock;
 import model.PriceBar;
 import persistence.JsonReaderTest;
 
-import org.json.JSONWriter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.io.IOException;
 
 public class JsonReaderTest {
