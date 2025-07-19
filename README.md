@@ -31,6 +31,20 @@ As a **user**, I want to be able to:
 
 ---
 
+## [UPDATE] – Phase 2 Progress (2025-07-18)
+- **Phase 2 (JSON Persistence)**
+  - `toJson()` / `fromJson()` in `PriceBar`, `Stock`, `Portfolio` with full round‑trip JSON coverage  
+  - `persistence/JsonWriter` and `persistence/JsonReader` helpers for **save** & **load** from `data/portfolio.json`  
+  - Integrated `[s] save` and `[l] load` commands in the console UI, preserving portfolio state between runs  
+  - Added `Portfolio.clear()` to support JSON‑based reload  
+  - Comprehensive tests in `src/test/persistence` for both writer and reader  
+
+- **Quantitative Analysis Framework**
+  - Strategy pattern introduced via `analysis/AnalysisStrategy` interface  
+  - `analysis/Recommendation` enum expanded to **BUY**, **SELL**, **HOLD**  
+  - `analysis/MovingAverageStrategy` with configurable short/long windows and dead‑zone threshold  
+  - Unit tests for `MovingAverageStrategy` verifying all three recommendation cases  
+
 ## [UPDATE] – Phase 1 Progress (2025-07-13)
 Currently all stock data is 5y
 
@@ -42,4 +56,6 @@ Currently all stock data is 5y
 | **Documentation** | done | All public classes and methods have Javadoc. README updated with project scope, user stories, and progress log. |
 | **Checkstyle** | done | `main` source passes the course Checkstyle configuration; one long method suppressed with `@SuppressWarnings("methodlength")`. |
 | **Commit History** | ipr | Commits follow *spec → tests → impl* cadence; granular and descriptive. |
+
+
 
