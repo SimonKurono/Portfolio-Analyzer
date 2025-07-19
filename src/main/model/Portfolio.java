@@ -97,7 +97,7 @@ public class Portfolio {
         for (Stock stock : portfolioList) {
             portfolioJsonArray.put(stock.toJson());
         }
-        return new JSONObject().put("stocks",portfolioJsonArray);
+        return new JSONObject().put("portfolio",portfolioJsonArray);
     }
 
     /**
@@ -107,7 +107,7 @@ public class Portfolio {
      */
     public static Portfolio fromJson(JSONObject obj) {
         Portfolio tempPortfolio = new Portfolio();
-        JSONArray portfolioJsonArray = obj.getJSONArray("stocks");
+        JSONArray portfolioJsonArray = obj.getJSONArray("portfolio");
 
         for (int i = 0; i < portfolioJsonArray.length(); i++) {
             tempPortfolio.addStock(Stock.fromJson(portfolioJsonArray.getJSONObject(i)));

@@ -1,0 +1,10 @@
+{"portfolio": [{
+    "ticker": "AAPL",
+    "prices": [{
+        "date": "2024-01-02",
+        "high": 15,
+        "low": 5,
+        "close": 12,
+        "open": 10
+    }]
+}]}

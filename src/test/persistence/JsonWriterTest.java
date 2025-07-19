@@ -29,7 +29,7 @@ public class JsonWriterTest {
         assertTrue(Files.exists(path), "File should exist after write");
 
         String json = Files.readString(path);
-        assertTrue(json.contains("\"stocks\""));
+        assertTrue(json.contains("\"portfolio\""));
     }
 
     @Test

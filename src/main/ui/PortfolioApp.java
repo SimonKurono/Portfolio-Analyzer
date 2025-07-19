@@ -260,7 +260,18 @@ public final class PortfolioApp {
      * EFFECTS : Saves current portfolio as JSON to data file
      */
     private void savePortfolio() {
-        //stub
+        try {
+            JsonWriter writer = new JsonWriter("data/portfolio.json");
+            writer.open();
+            writer.write(portfolio);
+            writer.close();
+
+            System.out.println("Portfolio successfully saved!");
+
+        } catch (Exception e) {
+            System.out.println("Failed to save portfolio:");
+            System.out.println("Error message: "+e.getMessage());
+        }
     }
 
     /**
@@ -270,7 +281,21 @@ public final class PortfolioApp {
      *           replacing the old one
      */
     private void loadPortfolio() {
-        //stub
+        try {
+            JsonReader reader = new JsonReader("data/portfolio.json");
+            Portfolio loaded = reader.read();
+
+            portfolio.clear();
+            for (Stock stock : loaded.getPortfolioList()) {
+                portfolio.addStock(stock);
+            }
+
+            System.out.println("Portfolio loaded");
+
+        } catch(Exception e) {
+            System.out.println("Failed to load portfolio:");
+            System.out.println("Error message: "+e.getMessage());
+        }
     }
     /**
      * MODIFIES: scan 
