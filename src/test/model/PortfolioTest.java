@@ -73,6 +73,7 @@ public class PortfolioTest {
 
         portfolio.addStock(apple);
         portfolio.addStock(tesla);
+        portfolio.clear();
         assertTrue(portfolio.getPortfolioList().isEmpty());
     }
 }

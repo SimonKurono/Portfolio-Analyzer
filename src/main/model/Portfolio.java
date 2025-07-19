@@ -86,7 +86,7 @@ public class Portfolio {
      * EFFECTS : Clears portfolio of all stocks
      */
     public void clear() {
-        //stub
+        portfolioList.clear();
     }
 
     /**
