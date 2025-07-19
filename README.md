@@ -32,6 +32,7 @@ As a **user**, I want to be able to:
 ---
 
 ## [UPDATE] – Phase 1 Progress (2025-07-13)
+Currently all stock data is 5y
 
 | Component | Status | Notes |
 |-----------|--------|-------|
