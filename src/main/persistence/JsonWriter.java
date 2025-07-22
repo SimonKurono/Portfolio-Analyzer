@@ -45,8 +45,8 @@ public class JsonWriter {
      * EFFECTS : closes the writer
      */
     public void close() {
-        if (writer != null) {
-            writer.close();
-        }
+    
+        writer.close();
+        
     }
 }
