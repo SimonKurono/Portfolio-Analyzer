@@ -1,5 +1,7 @@
 package ui;
 
+import ui.PortfolioPanel;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -19,7 +21,10 @@ public class MainFrame extends JFrame{
         getContentPane().setBackground(Color.WHITE);
         setLayout(new BorderLayout());
 
+        add(new PortfolioPanel(), BorderLayout.WEST);
+
         // TODO: add Portfolio Panel, Graph Panel
+        pack();
 
     }
 

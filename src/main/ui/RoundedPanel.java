@@ -11,6 +11,7 @@ public class RoundedPanel extends JPanel{
     private static final int SHADOW_OFFSET = 4;
     private static final int ARC_WIDTH = 20;
     private static final int ARC_HEIGHT = 20;
+    protected static final Font ROBOTO_FONT = new Font("Roboto", Font.PLAIN, 18);
 
     /**
      * EFFECTS: Constructs a non-opaque rounded panel component
