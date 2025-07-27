@@ -1,6 +1,7 @@
 package ui;
 
 import ui.PortfolioPanel;
+import ui.GraphPanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,6 +25,12 @@ public class MainFrame extends JFrame{
         add(new PortfolioPanel(), BorderLayout.WEST);
 
         // TODO: add Portfolio Panel, Graph Panel
+        // add the portfolio list on the left
+        add(new PortfolioPanel(), BorderLayout.WEST);
+        // add the graph placeholder in the center
+        add(new GraphPanel(), BorderLayout.CENTER);
+        // TODO: add any info‑cards panel on the right
+
         pack();
 
     }
