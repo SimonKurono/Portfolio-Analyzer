@@ -17,6 +17,9 @@ public class MainFrame extends JFrame{
         setSize(1024, 720);
         setLocationRelativeTo(null);
 
+        setLayout(new BorderLayout());
+        add(new MainPanel(), BorderLayout.CENTER);
+
     }
 
     public static void main(String [] args) {
