@@ -20,6 +20,22 @@ public class MainFrame extends JFrame{
         setLayout(new BorderLayout());
         add(new MainPanel(), BorderLayout.CENTER);
 
+        PortfolioCard left = new PortfolioCard();
+        BottomRightCard bottomRight = new BottomRightCard();
+        TopRightCard topRight = new TopRightCard();
+
+        javax.swing.JSplitPane verticalSplit = new javax.swing.JSplitPane(
+            javax.swing.JSplitPane.VERTICAL_SPLIT, topRight, bottomRight);
+        verticalSplit.setResizeWeight(0.5);               // 50 % / 50 %
+        verticalSplit.setDividerSize(6);
+
+        javax.swing.JSplitPane mainSplit = new javax.swing.JSplitPane(
+                javax.swing.JSplitPane.HORIZONTAL_SPLIT, left, verticalSplit);
+        mainSplit.setResizeWeight(0.5);                   // 50 % / 50 %
+        mainSplit.setDividerSize(6);
+
+        add(mainSplit);
+
     }
 
     public static void main(String [] args) {
