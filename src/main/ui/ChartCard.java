@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Pure‑Swing line‑chart that plots the close price of a Stock
  */
-public class ChartCard extends CardPanel {
+public class ChartCard extends RoundedCard {
 
     
     private Stock stock;                     
@@ -21,7 +21,7 @@ public class ChartCard extends CardPanel {
      * MODIFIES: this
      */
     public ChartCard() {
-        super("");
+        super();
     }
 
     /**

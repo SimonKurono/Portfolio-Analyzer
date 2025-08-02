@@ -11,7 +11,7 @@ import java.awt.*;
 import java.text.DecimalFormat;
 import java.util.List;
 
-public class StatsCard extends CardPanel {
+public class StatsCard extends RoundedCard {
     
     private final JLabel latestVal = new JLabel("--");
     private final JLabel avgVal    = new JLabel("--");
@@ -29,7 +29,7 @@ public class StatsCard extends CardPanel {
      * EFFECTS : constructs an empty stats card with placeholder values.
      */
     public StatsCard() {
-        super("");
+        super();
         removeAll();
         setLayout(new BorderLayout(4,4));
 

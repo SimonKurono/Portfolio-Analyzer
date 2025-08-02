@@ -22,7 +22,7 @@ import java.util.function.Consumer;
  *
  * Emits selection events via addTickerSelectionListener.
  */
-public class PortfolioCard extends CardPanel {
+public class PortfolioCard extends RoundedCard {
 
     private final Portfolio portfolio;
     private final DefaultListModel<String> model = new DefaultListModel<>();
@@ -38,7 +38,7 @@ public class PortfolioCard extends CardPanel {
      * and installs buttons to mutate the same portfolio
      */
     public PortfolioCard(Portfolio portfolio) {
-        super("");
+        super();
         this.portfolio = portfolio;
         rebuildModel();
 
@@ -67,6 +67,12 @@ public class PortfolioCard extends CardPanel {
         JButton uploadCSV = new JButton("Upload Stock CSV");
         JButton save = new JButton("Save");
         JButton load = new JButton("Load");
+        
+        UiStyle.styleFlatButton(add);
+        UiStyle.styleFlatButton(remove);
+        UiStyle.styleFlatButton(uploadCSV);
+        UiStyle.styleFlatButton(load);
+        UiStyle.styleFlatButton(save);
 
         add.addActionListener(e -> stubAdd());
         remove.addActionListener(e -> stubRemove());

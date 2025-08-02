@@ -24,7 +24,8 @@ public class MainFrame extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1024, 720);
         setLocationRelativeTo(null);
-
+        UiStyle.installNimbusAccent(); 
+        
         // demo seed data
         seedDemoStocks();
 
