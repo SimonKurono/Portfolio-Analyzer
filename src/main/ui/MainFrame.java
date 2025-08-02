@@ -1,12 +1,16 @@
 package ui;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileSystemView;
+
 import java.awt.*;
 import java.time.LocalDate;
 
 import model.PriceBar;
 import model.Stock;
+import model.CsvLoader;
 import model.Portfolio;
+import model.CsvLoader;
 
 /**
  * The main background frame of the application
@@ -25,12 +29,14 @@ public class MainFrame extends JFrame {
         setSize(1024, 720);
         setLocationRelativeTo(null);
 
+        // demo seed data
+        seedDemoStocks();
+
         PortfolioCard left = new PortfolioCard(portfolio);
         ChartCard chartCard = new ChartCard();
         StatsCard statCard = new StatsCard();
 
-        // demo seed data
-        seedDemoStocks();
+        
 
         left.addTickerSelectionListener(ticker -> {
             if(ticker == null) {
@@ -56,21 +62,6 @@ public class MainFrame extends JFrame {
         add(mainSplit);
     }
 
-    /**
-     * private Stock dummyStock(String ticker) {
-        Stock stock = new Stock(ticker);
-
-        LocalDate today = LocalDate.now();
-
-        for(int i = 0; i < 60; i++) {
-            double price = 100 + Math.sin(i/6.0)*10;
-            stock.addPriceBar(new PriceBar(today.minusDays(60-i), price, price, price, price));
-        }
-
-        return stock;
-        
-    }
-    */
 
     /**
      * MODIFIES: this
@@ -78,16 +69,16 @@ public class MainFrame extends JFrame {
      *           the GUI isn't empty the first time it runs
      */
     private void seedDemoStocks() {
-        String[] tickers = { "AAPL", "MSFT", "TSLA" };
-        for (String t : tickers) {
-            Stock s = new Stock(t);
-            LocalDate today = LocalDate.now();
-            for (int i = 0; i < 60; i++) {
-                double price = 100 + Math.sin(i / 6.0) * 10;
-                s.addPriceBar(new PriceBar(today.minusDays(60 - i),
-                                        price, price, price, price));
+        String[] tickers = { "AAPL", "MSFT", "TSLA"};
+        for (String ticker : tickers) {
+            Stock stock = new Stock(ticker);
+            try {
+                stock = CsvLoader.loadFromDataFolder(ticker);
+            } catch(Exception e) {  
+                JOptionPane.showMessageDialog(null, e.getMessage(), "Error!",JOptionPane.ERROR_MESSAGE);
+                return;
             }
-            portfolio.addStock(s);
+            portfolio.addStock(stock);
         }
     }
     public static void main(String[] args) {

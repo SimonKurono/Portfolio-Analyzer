@@ -23,7 +23,7 @@ public class StatsCard extends CardPanel{
     private final DecimalFormat df = new DecimalFormat("#,##0.00");
 
     private final MovingAverageStrategy strat =
-            new MovingAverageStrategy(20, 50, 0.01);
+            new MovingAverageStrategy(15, 52, 0.008);
 
     public StatsCard() {
         super("");
