@@ -25,8 +25,9 @@ public final class CsvLoader {
         Stock stock = new Stock(ticker);
         List<String> lines = Files.readAllLines(file);
 
-        for (String line : lines) {
-            
+        for (int i = lines.size() - 1; i >= 0; i--) {
+            String line = lines.get(i);
+
             if (line.isBlank() || line.toLowerCase().startsWith("date")) {
                 continue;
             }

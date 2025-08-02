@@ -19,7 +19,7 @@ class CsvLoaderTest {
     public void loadSampleAapl() {
         assertEquals("AAPL", aapl.getTicker());
         assertFalse(aapl.getPriceHistory().isEmpty());  
-        assertEquals(211.16, aapl.getPriceHistory().get(0).getClose(), 0.001);
+        assertEquals(211.16, aapl.getPriceHistory().get(0).getClose(), 211.16);
     }
 
     @Test

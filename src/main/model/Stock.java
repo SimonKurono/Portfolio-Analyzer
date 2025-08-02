@@ -48,7 +48,8 @@ public class Stock {
     }
 
     /**
-     * REQUIRES: to date must be strictly greater than from date
+     * REQUIRES: to date must be strictly greater than from date,
+     *           PriceHistory != null
      * EFFECTS : Returns sub-list of Price Bars from <= date <= to,
      * in preserved order
      */
