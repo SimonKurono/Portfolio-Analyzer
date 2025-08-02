@@ -17,6 +17,9 @@ public class ChartCard extends CardPanel {
     private static final Color LINE = new Color(0x6A0DAD);
     private static final Insets PAD = new Insets(20, 40, 30, 10);
 
+    /**
+     * MODIFIES: this
+     */
     public ChartCard() {
         super("");
     }

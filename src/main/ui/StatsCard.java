@@ -24,6 +24,10 @@ public class StatsCard extends CardPanel {
     private final MovingAverageStrategy strat =
             new MovingAverageStrategy(15, 52, 0.008);
 
+     /**
+     * MODIFIES: this
+     * EFFECTS : constructs an empty stats card with placeholder values.
+     */
     public StatsCard() {
         super("");
         removeAll();
@@ -49,6 +53,13 @@ public class StatsCard extends CardPanel {
 
     }
 
+     /**
+     * REQUIRES: stock may be null
+     * MODIFIES: this (UI labels & badge)
+     * EFFECTS : If stock is null or has no history, shows
+     *           placeholders; otherwise updates all statistic labels and the
+     *           recommendation badge based on stock's price history.
+     */
     public void showStock(Stock stock) {
         if (stock == null || stock.getPriceHistory().isEmpty()) {
             reset();
@@ -70,6 +81,10 @@ public class StatsCard extends CardPanel {
         }
     }
 
+    /**
+     * MODIFIES: this (UI labels & badge)
+     * EFFECTS : sets all stat labels to "--" and the badge to neutral.
+     */
     private void reset() {
         latestVal.setText("--");
         avgVal.setText("--");
@@ -80,6 +95,11 @@ public class StatsCard extends CardPanel {
                 
     }
 
+     /**
+     * REQUIRES: text and color != null
+     * MODIFIES: this (badge label)
+     * EFFECTS : updates the badge text and background colour.
+     */
     private void setBadge(String rec, Color color) {
         badge.setText(rec);
         badge.setBackground(color);

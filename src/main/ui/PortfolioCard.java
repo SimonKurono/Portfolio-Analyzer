@@ -55,6 +55,12 @@ public class PortfolioCard extends CardPanel {
         add(addButtons(), BorderLayout.SOUTH);
     }
 
+    /**
+     * EFFECTS: Helper method which creates buttons
+     *          for saving, loading, adding, removing
+     *          stocks from portfolio. Returns a JPanel of
+     *          all buttons
+     */
     public JPanel addButtons() {
         JButton add = new JButton("+");
         JButton remove = new JButton("–");
@@ -129,6 +135,11 @@ public class PortfolioCard extends CardPanel {
         rebuildModel();
     }
 
+    /**
+     * MODIFIES: this, portfolio
+     * EFFECTS : Shows a dialog box with file chooser for user to
+     *           upload csv file of a stock
+     */
     private void stubUpload() {
         JFileChooser chooser = new JFileChooser();
         if (chooser.showOpenDialog(null) != JFileChooser.APPROVE_OPTION) {

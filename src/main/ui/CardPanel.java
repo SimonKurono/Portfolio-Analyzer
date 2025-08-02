@@ -8,8 +8,12 @@ import java.awt.BorderLayout;
 /** 
  * A plain white panel with a thin gray border. 
 */
-
 public class CardPanel extends JPanel {
+
+    /**
+     * EFFECTS: Constructs a simple card panel with a 
+     *          thin gray border
+     */
     public CardPanel(String title) {
         super(new BorderLayout());
         setBackground(Color.WHITE);
