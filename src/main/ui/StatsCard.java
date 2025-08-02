@@ -22,7 +22,7 @@ public class StatsCard extends RoundedCard {
     private final DecimalFormat df = new DecimalFormat("#,##0.00");
 
     private final MovingAverageStrategy strat =
-            new MovingAverageStrategy(15, 52, 0.008);
+            new MovingAverageStrategy(20, 52, 0.1);
 
      /**
      * MODIFIES: this

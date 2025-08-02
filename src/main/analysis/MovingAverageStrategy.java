@@ -22,6 +22,12 @@ public class MovingAverageStrategy implements AnalysisStrategy {
         this.threshold = threshold;
     }
 
+
+    /**
+     * REQUIRES: stock is not null
+     * EFFECTS : Sends back a recommendation to buy or sell a stock
+     *           based on short and long term moving averages
+     */
     @Override
     public Recommendation analyze(Stock stock) {
         List<PriceBar> history = stock.getPriceHistory();
