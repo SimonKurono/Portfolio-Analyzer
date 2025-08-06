@@ -11,5 +11,5 @@ public interface AnalysisStrategy {
      * REQUIRES: stock != null, stock.getHistory().size() >= needed window
      * EFFECTS : returns a BUY/SELL/HOLD recommendation for stock
      */
-    Recommendation analyze(Stock stock);
+    public Recommendation analyze(Stock stock);
 }
