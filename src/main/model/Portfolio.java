@@ -18,6 +18,7 @@ public class Portfolio {
      */
     public Portfolio() {
         portfolioList = new ArrayList<>();
+        EventLog.getInstance().logEvent(new Event("New portfolio created"));
     }
 
     /**
@@ -27,6 +28,7 @@ public class Portfolio {
      */
     public void addStock(Stock stock) {
         portfolioList.add(stock);
+        EventLog.getInstance().logEvent(new Event("Stock " + stock.getTicker() + " added to portfolio"));
     }
 
     /**
@@ -38,7 +40,10 @@ public class Portfolio {
     public void removeStock(String ticker) {
         for (Stock stock : portfolioList) {
             if (stock.getTicker().equals(ticker)) {
+                String removedStockTicker = stock.getTicker();
                 portfolioList.remove(stock);
+
+                EventLog.getInstance().logEvent(new Event("Removed " + removedStockTicker + "from portfolio"));
                 break;
             }
         }
@@ -87,6 +92,7 @@ public class Portfolio {
      */
     public void clear() {
         portfolioList.clear();
+        EventLog.getInstance().logEvent(new Event("Portfolio cleared"));
     }
 
     /**
@@ -97,7 +103,7 @@ public class Portfolio {
         for (Stock stock : portfolioList) {
             portfolioJsonArray.put(stock.toJson());
         }
-        return new JSONObject().put("portfolio",portfolioJsonArray);
+        return new JSONObject().put("portfolio", portfolioJsonArray);
     }
 
     /**
