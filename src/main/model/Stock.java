@@ -31,7 +31,6 @@ public class Stock {
      */
     public void addPriceBar(PriceBar pb) {
         priceHistory.add(pb);
-        EventLog.getInstance().logEvent(new Event("Pricebar added to " + ticker));
     }
 
     /**

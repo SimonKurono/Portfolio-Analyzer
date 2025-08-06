@@ -25,7 +25,7 @@ public class MainFrame extends JFrame {
         setSize(1024, 720);
         setLocationRelativeTo(null);
         UiStyle.installNimbusAccent(); 
-        
+
         // demo seed data
         seedDemoStocks();
 
@@ -70,7 +70,7 @@ public class MainFrame extends JFrame {
             try {
                 stock = CsvLoader.loadFromDataFolder(ticker);
             } catch (Exception e) {  
-                JOptionPane.showMessageDialog(null, e.getMessage(), "Error!",JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, e.getMessage(), "Error!", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             portfolio.addStock(stock);
