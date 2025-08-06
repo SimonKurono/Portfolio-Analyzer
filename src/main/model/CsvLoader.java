@@ -40,6 +40,8 @@ public final class CsvLoader {
 
             stock.addPriceBar(new PriceBar(date, open, high, low, close));
         }
+
+        EventLog.getInstance().logEvent(new Event("Ticker " + ticker + "loaded from " + file.getFileName()));
         return stock;
     }
 

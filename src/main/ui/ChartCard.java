@@ -40,7 +40,8 @@ public class ChartCard extends RoundedCard {
      *           history exists, renders its close‑price line chart; else
      *           draws the text "No data" centred.
      */
-    @Override protected void paintComponent(Graphics graphics) {
+    @Override 
+    protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         Graphics2D graphics2d = (Graphics2D) graphics.create();
         graphics2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
@@ -72,9 +73,9 @@ public class ChartCard extends RoundedCard {
         if (max == min) {
             max = min + 1;          
         }
-        int spanX = width  - PAD.left - PAD.right;
-        int spanY = height - PAD.top  - PAD.bottom;
-        int n     = bars.size();
+        int spanX = width - PAD.left - PAD.right;
+        int spanY = height - PAD.top - PAD.bottom;
+        int n = bars.size();
 
         List<Point> pts = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
