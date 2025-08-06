@@ -57,5 +57,72 @@ Currently all stock data is 5y
 | **Checkstyle** | done | `main` source passes the course Checkstyle configuration; one long method suppressed with `@SuppressWarnings("methodlength")`. |
 | **Commit History** | ipr | Commits follow *spec → tests → impl* cadence; granular and descriptive. |
 
+**Phase 4 Task 2**
+`Sample Event Log`
 
+Tue Aug 05 19:52:35 PDT 2025
+New portfolio created
+
+Tue Aug 05 19:52:36 PDT 2025
+Ticker AAPL loaded from aapl.csv
+
+Tue Aug 05 19:52:36 PDT 2025
+Stock AAPL added to portfolio
+
+Tue Aug 05 19:52:36 PDT 2025
+Ticker MSFT loaded from msft.csv
+
+Tue Aug 05 19:52:36 PDT 2025
+Stock MSFT added to portfolio
+
+Tue Aug 05 19:52:36 PDT 2025
+Ticker TSLA loaded from tsla.csv
+
+Tue Aug 05 19:52:36 PDT 2025
+Stock TSLA added to portfolio
+
+Tue Aug 05 19:52:39 PDT 2025
+Removed AAPLfrom portfolio
+
+Tue Aug 05 19:52:41 PDT 2025
+Removed MSFTfrom portfolio
+
+Tue Aug 05 19:52:57 PDT 2025
+Ticker META loaded from META.csv
+
+Tue Aug 05 19:52:57 PDT 2025
+Stock META added to portfolio
+
+Tue Aug 05 19:53:25 PDT 2025
+New portfolio created
+
+Tue Aug 05 19:53:25 PDT 2025
+Stock AAPL added to portfolio
+
+Tue Aug 05 19:53:25 PDT 2025
+Stock TSLA added to portfolio
+
+Tue Aug 05 19:53:25 PDT 2025
+Stock META added to portfolio
+
+Tue Aug 05 19:53:25 PDT 2025
+Stock TLT added to portfolio
+
+Tue Aug 05 19:53:25 PDT 2025
+Portfolio cleared
+
+Tue Aug 05 19:53:25 PDT 2025
+Stock AAPL added to portfolio
+
+Tue Aug 05 19:53:25 PDT 2025
+Stock TSLA added to portfolio
+
+Tue Aug 05 19:53:25 PDT 2025
+Stock META added to portfolio
+
+Tue Aug 05 19:53:25 PDT 2025
+Stock TLT added to portfolio
+
+Tue Aug 05 19:53:29 PDT 2025
+Removed AAPLfrom portfolio
 
