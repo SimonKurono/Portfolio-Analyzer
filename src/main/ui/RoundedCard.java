@@ -52,6 +52,6 @@ public class RoundedCard extends JPanel {
         g2.fillRoundRect(0, 0, w - SHADOW_SIZE, h - SHADOW_SIZE, ARC, ARC);
 
         g2.dispose();
-        super.paintComponent(g);   // lay out children
+        super.paintComponent(g);   
     }
 }
