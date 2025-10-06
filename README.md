@@ -31,33 +31,7 @@ As a **user**, I want to be able to:
 
 ---
 
-## [UPDATE] – Phase 2 Progress (2025-07-18)
-- **Phase 2 (JSON Persistence)**
-  - `toJson()` / `fromJson()` in `PriceBar`, `Stock`, `Portfolio` with full round‑trip JSON coverage  
-  - `persistence/JsonWriter` and `persistence/JsonReader` helpers for **save** & **load** from `data/portfolio.json`  
-  - Integrated `[s] save` and `[l] load` commands in the console UI, preserving portfolio state between runs  
-  - Added `Portfolio.clear()` to support JSON‑based reload  
-  - Comprehensive tests in `src/test/persistence` for both writer and reader  
-
-- **Quantitative Analysis Framework**
-  - Strategy pattern introduced via `analysis/AnalysisStrategy` interface  
-  - `analysis/Recommendation` enum expanded to **BUY**, **SELL**, **HOLD**  
-  - `analysis/MovingAverageStrategy` with configurable short/long windows and dead‑zone threshold  
-  - Unit tests for `MovingAverageStrategy` verifying all three recommendation cases  
-
-## [UPDATE] – Phase 1 Progress (2025-07-13)
-Currently all stock data is 5y
-
-| Component | Status | Notes |
-|-----------|--------|-------|
-| **Model** | done | `PriceBar`, `Stock`, `Portfolio`, and `CsvLoader` fully implemented with R/M/E clauses and Checkstyle-compliant code. All model methods include unit tests; coverage ≥ 90 %. |
-| **Console UI** | done | `PortfolioApp` in `ui` package realises all four user stories. Includes main menu loop, safe input handling, and analysis output. |
-| **Data** | done | Five sample CSVs (`AAPL`, `AMZN`, `META`, `MSFT`, `TSLA`) reside in `/data`. Loader skips headers automatically. |
-| **Documentation** | done | All public classes and methods have Javadoc. README updated with project scope, user stories, and progress log. |
-| **Checkstyle** | done | `main` source passes the course Checkstyle configuration; one long method suppressed with `@SuppressWarnings("methodlength")`. |
-| **Commit History** | ipr | Commits follow *spec → tests → impl* cadence; granular and descriptive. |
-
-**Phase 4 Task 2**
+**Event Logging**
 `Sample Event Log`
 
 Tue Aug 05 19:52:35 PDT 2025
@@ -126,7 +100,7 @@ Stock TLT added to portfolio
 Tue Aug 05 19:53:29 PDT 2025
 Removed AAPLfrom portfolio
 
-**Phase 4: task 3**
+**Reflection**
 If I had another development cycle, I would first extract a dedicated PortfolioRepository layer that encapsulates all persistence concerns (JSON reading/writing, CSV ingestion, future database support).  Right now those responsibilities are scattered between the UI layer (PortfolioCard) and the persistence package.  Moving file‑system logic behind a repository interface would let the UI depend only on an in‑memory PortfolioService, while tests could swap in a memory‑only stub.  This refactoring follows the Single Responsibility Principle and prepares the codebase for a potential switch to a REST backend without touching Swing classes or domain models.
 
 A second improvement would be to introduce the Observer pattern between the model (Portfolio, Stock) and the UI cards.  Currently, each UI component manually refreshes itself after every possible change, which creates tight coupling and risks missed updates.  By making Portfolio an Observable (or publishing domain events with a lightweight event bus), UI objects could simply subscribe to updates and react automatically.  This decouples presentation from business logic, simplifies state management, and makes it easier to add features like real‑time price streaming or a headless CLI that shares the same model layer.
