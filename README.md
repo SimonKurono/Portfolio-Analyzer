@@ -100,7 +100,8 @@ Stock TLT added to portfolio
 Tue Aug 05 19:53:29 PDT 2025
 Removed AAPLfrom portfolio
 
-**Reflection**
+## Reflection
+
 If I had another development cycle, I would first extract a dedicated PortfolioRepository layer that encapsulates all persistence concerns (JSON reading/writing, CSV ingestion, future database support).  Right now those responsibilities are scattered between the UI layer (PortfolioCard) and the persistence package.  Moving file‑system logic behind a repository interface would let the UI depend only on an in‑memory PortfolioService, while tests could swap in a memory‑only stub.  This refactoring follows the Single Responsibility Principle and prepares the codebase for a potential switch to a REST backend without touching Swing classes or domain models.
 
 A second improvement would be to introduce the Observer pattern between the model (Portfolio, Stock) and the UI cards.  Currently, each UI component manually refreshes itself after every possible change, which creates tight coupling and risks missed updates.  By making Portfolio an Observable (or publishing domain events with a lightweight event bus), UI objects could simply subscribe to updates and react automatically.  This decouples presentation from business logic, simplifies state management, and makes it easier to add features like real‑time price streaming or a headless CLI that shares the same model layer.
